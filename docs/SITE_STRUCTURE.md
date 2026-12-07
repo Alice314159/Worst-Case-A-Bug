@@ -7,7 +7,7 @@
 - 作品（products.html）：产品与工具；页顶切换到量化研究（quant.html）。侧栏在「作品」下列出这两个二级入口。
   - 产品页分两层：主力产品（大卡片）和小工具（紧凑列表）。
   - Strata、ParquetViewer 只出现在量化研究的「数据与工具」组，详情页返回量化研究。
-- 书与写作（writing.html）：书（主角）、三篇随笔、两首英文小诗（#poems）。书的目录与下载仍在 book.html。
+- 书与写作（writing.html）：书（主角）、三则短札、两首英文小诗（#poems）。书的目录与下载仍在 book.html。
 - 播客（podcast.html）：已发布单集为主；未录制的文稿和选题收在页底「还在准备的」（#in-the-works，原 #manuscripts、#upcoming 锚点保留）。
 - 生活（journal.html）：徒步（#trails）与短片（#film）。
 - 关于（about.html）：个人介绍和联系方式。
