@@ -7,7 +7,7 @@ edit them and run:
     python3 scripts/build_life.py [folder with ne_50m_admin_1_states_provinces.geojson and ne_50m_admin_0_countries.geojson]
 
 Without a path the cached outline in assets/life/us-states.json is used.
-The trail details (#trails) and film (#film) sections are left as they are.
+The trail details (#trails) are left as they are; the film section (#film) is kept and moved to just after the map.
 """
 import json,math,sys
 from pathlib import Path
@@ -154,6 +154,8 @@ def build(src=None):
  states=load_states(src)
  p=ROOT/'journal.html';s=BeautifulSoup(p.read_text(),'html.parser')
  sec=s.select_one('section#journal')
+ # The film section (Sea lions, Yosemite, Through a Screen) is hand-written; keep it and show it right after the map.
+ film=s.select_one('section#film');film=film.extract() if film else None
  for old in sec.select('[data-life-top]'):old.decompose()
  opening=sec.select_one('header.journal-opening')
  if opening:opening.decompose()
@@ -167,6 +169,7 @@ def build(src=None):
   '<section class="life-diary" id="diary"><div class="wc-section-head"><div><p class="wc-kicker">'+bi('照片日记','Photo diary')+'</p><h2>'+bi('一页一页，往回翻。','Page by page, newest first.')+'</h2></div>'
   '<p>'+bi('标着「插画」的几张，会陆续换成我自己拍的照片。','Entries marked “illustration” will be swapped for my own photos.')+'</p></div><ol class="life-timeline">'+diary()+'</ol></section></div>')
  sec.insert(0,BeautifulSoup(top,'html.parser'))
+ if film:s.select_one('section#diary').insert_before(film)
  for old in s.select('script[src*="js/life.js"]'):old.decompose()
  s.body.append(BeautifulSoup('<script defer src="js/life.js?v=20261218b"></script>','html.parser'))
  p.write_text(str(s))
