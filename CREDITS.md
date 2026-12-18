@@ -7,15 +7,19 @@ third-party copyrighted assets. Add a row here whenever a new asset is added.
 站点规则：字体、图片、图标只用开源免费可商用授权（SIL OFL、CC0）或作者自制的素材，
 不用付费或第三方版权内容。每加一个新素材，请在这里补一行。
 
-Last checked: 2026-10-31
+Last checked: 2026-12-18
 
 ## Fonts / 字体
 
 | Font | Used for | Source | License |
 | --- | --- | --- | --- |
-| Archivo | Latin text, UI | Google Fonts (Omnibus-Type) | SIL Open Font License 1.1 |
-| Noto Sans SC 思源黑体 | Chinese text | Google Fonts (Google / Adobe) | SIL Open Font License 1.1 |
-| Noto Serif SC 思源宋体 | Chinese headings, books, poems | Google Fonts (Google / Adobe) | SIL Open Font License 1.1 |
+| Space Grotesk | Latin headings, wordmark, nav | Google Fonts (Florian Karsten) | SIL Open Font License 1.1 |
+| Inter | Latin body text | Google Fonts (Rasmus Andersson) | SIL Open Font License 1.1 |
+| JetBrains Mono | Labels, tags, code | Google Fonts (JetBrains) | SIL Open Font License 1.1 |
+| Noto Sans SC 思源黑体 | Chinese headings and text | Google Fonts (Google / Adobe) | SIL Open Font License 1.1 |
+| Noto Serif SC 思源宋体 | Books, poems, podcast scripts | Google Fonts (Google / Adobe) | SIL Open Font License 1.1 |
+
+Archivo was the Latin font until 2026-12; it is no longer loaded.
 
 Georgia, Times New Roman, Songti SC, Arial, STIX Two Math and system-ui appear
 only as fallbacks in `font-family`. They are installed on the reader's device
@@ -27,6 +31,8 @@ Georgia、宋体等只是 `font-family` 里的系统后备字体，由读者设�
 
 | Files | Origin | License / rights |
 | --- | --- | --- |
+| `assets/brand/bug.svg`, the 404 magnifier drawing | Drawn as SVG for this site, 2026-12-18 | Original work owned by the site author |
+| `assets/brand/abu/*` (Abu character, when added) | Author-supplied character artwork | Owned by the site author |
 | `assets/illustrations/*.svg` (essays, work page) | Drawn by hand as SVG for this site, 2026-10-31 | Original work owned by the site author; no third-party elements |
 | `assets/projects/*.svg`, `assets/quant/*.svg`, `assets/icons/icon-attentionstudio.svg`, `assets/icons/icon-vocut.svg` | Self-made SVG icons | Owned by the site author |
 | `assets/icons/icon-*.png` | Author's own app icons | Owned by the site author |
