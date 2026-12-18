@@ -3,7 +3,7 @@ site footer, brand fonts and the brand.css link, applied to every page."""
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
-SECTIONS={'create':[('podcast','播客','Podcast','podcast.html'),('writing','书与写作','Books & writing','writing.html')]}
+SECTIONS={'create':[('podcast','播客','Podcast','podcast.html'),('writing','书与写作','Books & writing','writing.html'),('field-notes','Field Notes','Field Notes','field-notes.html')]}
 SECTION_OF={}
 MAIN=[('home','首页','Home','index.html'),('life','生活','Life','journal.html'),('build','作品','Build','products.html'),('think','研究','Think','quant.html'),('create','创作','Create','podcast.html'),('about','关于','About','about.html')]
 ICONS={'rss':'<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none"/>',
@@ -15,11 +15,13 @@ FOLLOW=[('rss','订阅播客','Podcast RSS','https://feed.firstory.me/rss/user/c
 def label(zh,en):return BeautifulSoup('<span data-l="zh">'+zh+'</span><span data-l="en">'+en+'</span>','html.parser')
 def icon(name):return BeautifulSoup('<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>','html.parser')
 # Cache-busting query strings; bump one when its file changes.
-VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v1'}
+VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v2'}
 # Brand fonts, all SIL OFL 1.1. Noto Serif SC stays for books, poems and podcast scripts.
 FONTS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap'
-CREATE_PAGES=('podcast','writing')
-GROUPS={'home':'home','work':'build','products':'build','quant':'think','stories':'create','podcast':'create','books':'create','writing':'create','poems':'create','journal':'life','about':'about','now':'about'}
+# Abu pose per section page. Shown only once the file exists in assets/brand/abu/ (see docs/ABU_POSES.md).
+POSES={'products':('abu-coding.webp','Abu coding at a laptop','阿布在电脑前写代码'),'journal':('abu-exploring.webp','Abu on a trail with a backpack','阿布背着包走在山路上'),'writing':('abu-reading.webp','Abu reading a book','阿布在读书'),'quant':('abu-thinking.webp','Abu thinking over a chart','阿布对着图表思考')}
+CREATE_PAGES=('podcast','writing','field-notes')
+GROUPS={'home':'home','work':'build','products':'build','quant':'think','stories':'create','podcast':'create','books':'create','writing':'create','poems':'create','journal':'life','about':'about','now':'about','field-notes':'create','field-note':'create'}
 WORDMARK='<span class="site-wordmark">worstCase<b>Abug</b><i>.</i></span>'
 def brand(soup,prefix):
  """Bug mark, worstCaseAbug wordmark and language toggle at the start of the header."""
@@ -33,7 +35,7 @@ def brand(soup,prefix):
   '</div>','html.parser')
 FOOTER_LINKS=[
  ('探索','Explore',[('生活','Life','journal.html'),('作品','Build','products.html'),('量化研究','Think','quant.html'),('现在','Now','now.html'),('关于','About','about.html')]),
- ('创作','Create',[('播客','Podcast','podcast.html'),('书与写作','Writing','writing.html'),('书：大不了就出个 Bug','The book','book.html')]),
+ ('创作','Create',[('播客','Podcast','podcast.html'),('书与写作','Writing','writing.html'),('Field Notes','Field Notes','field-notes.html'),('书：大不了就出个 Bug','The book','book.html')]),
 ]
 def site_footer(prefix):
  """Shared dark footer; replaces each page's own footer line."""
@@ -103,6 +105,11 @@ def apply_navigation(soup, depth=0):
    if key==route:b['aria-current']='page'
    b.append(label(zh,en));sw.append(b)
   main.find('div').insert(0,sw)
+ for fig in main.select('[data-abu-pose]'):fig.decompose()
+ if route in POSES and depth==0 and (ROOT/'assets/brand/abu'/POSES[route][0]).exists():
+  f,en,zh=POSES[route]
+  fig=BeautifulSoup(f'<figure class="wc-pose" data-abu-pose=""><img src="assets/brand/abu/{f}" width="600" height="600" alt="{en}" data-alt-en="{en}" data-alt-zh="{zh}" decoding="async"/></figure>','html.parser')
+  main.find('div').insert(0,fig)
  old=main.select_one('[data-site-footer]') or next((f for f in main.find_all('footer') if '©' in f.get_text()),None)
  if old:old.replace_with(site_footer(prefix))
 def update_all():
