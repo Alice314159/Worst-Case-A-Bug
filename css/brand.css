@@ -396,3 +396,6 @@ html[data-lang="zh"] .wc-nowpage h1 { line-height: 1.2 !important; letter-spacin
 .wc-now-list .wc-tags a { color: var(--ink); }
 .wc-nowpage .wc-now-foot { margin-top: 32px; font-family: var(--font-body); font-size: 15px; }
 @media (max-width: 760px) { .wc-now-list { grid-template-columns: 1fr; } }
+
+/* Abu on About */
+.about-art--abu img { aspect-ratio: 4 / 5; height: auto; object-fit: contain; object-position: bottom; border-radius: 48% 48% var(--radius-card) var(--radius-card) !important; background: radial-gradient(120% 80% at 50% 100%, var(--abu-blue) 0 46%, var(--abu-blue-tint) 46.2% 100%); }

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-labelledby="abu-title">
+  <title id="abu-title">Abu, the worstCaseAbug character: shoulder-length black hair, round gold glasses, light blue jacket</title>
+  <defs>
+    <clipPath id="abu-body-clip"><rect x="0" y="0" width="400" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#abu-body-clip)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- back hair -->
+    <path d="M116 180c-4-66 36-112 84-112s88 46 84 112c-2 40 4 74 20 100-8 10-22 14-34 10 2 10-10 18-22 14l-8-40H160l-8 40c-12 4-24-4-22-14-12 4-26 0-34-10 16-26 22-60 20-100z" fill="#1F2422"/>
+    <!-- wind-blown wisps -->
+    <path d="M176 72c-8-12-22-16-36-12M232 72c10-12 24-14 36-8M112 236c-12 12-26 16-40 12M290 232c10 10 24 12 36 6" fill="none" stroke="#1F2422" stroke-width="3"/>
+
+    <!-- jacket: black outer shell -->
+    <path d="M60 500c0-92 36-150 96-170l44 22 44-22c60 20 96 78 96 170z" fill="#2B302E"/>
+    <!-- light-blue side panels -->
+    <path d="M62 500c2-34 8-60 20-80l40 6 4 74zM338 500c-2-34-8-60-20-80l-40 6-4 74z" fill="#7FA6C6"/>
+    <!-- inner light-blue zip jacket -->
+    <path d="M126 500l6-150c18-14 40-22 68-20 28-2 50 6 68 20l6 150z" fill="#B9D2E8"/>
+    <!-- hood collar -->
+    <path d="M138 338c10-22 34-34 62-34s52 12 62 34c-14 18-36 28-62 28s-48-10-62-28z" fill="#8FB3D2"/>
+    <path d="M160 336c10 10 24 16 40 16s30-6 40-16" fill="none" stroke="#6F97B8" stroke-width="3"/>
+    <!-- zip -->
+    <path d="M200 352v148" stroke="#6F97B8" stroke-width="3" fill="none"/>
+    <path d="M196 380h8" stroke="#6F97B8" stroke-width="3"/>
+    <!-- t-shirt peeking -->
+    <path d="M188 330l12 18 12-18z" fill="#9C8FD6"/>
+
+    <!-- neck -->
+    <path d="M182 286h36v40c-10 8-26 8-36 0z" fill="#E9B993"/>
+
+    <!-- face -->
+    <path d="M136 196c0-50 28-84 64-84s64 34 64 84c0 56-28 98-64 98s-64-42-64-98z" fill="#F4CDA9"/>
+    <!-- ears -->
+    <ellipse cx="136" cy="214" rx="10" ry="16" fill="#EDBE97"/>
+    <ellipse cx="264" cy="214" rx="10" ry="16" fill="#EDBE97"/>
+
+    <!-- front hair: centre part, side locks to the shoulders -->
+    <path d="M200 94c-50 2-82 38-82 96 0 46-8 80-24 106 18 12 38 10 52 0-4-32-6-66-4-100 2-46 22-80 58-102z" fill="#1F2422"/>
+    <path d="M200 94c50 2 82 38 82 96 0 46 8 80 24 106-18 12-38 10-52 0 4-32 6-66 4-100-2-46-22-80-58-102z" fill="#1F2422"/>
+    <path d="M200 96v14" stroke="#3A423E" stroke-width="2.5"/>
+
+    <!-- blush -->
+    <ellipse cx="160" cy="236" rx="14" ry="8" fill="#F29E86" opacity=".45"/>
+    <ellipse cx="240" cy="236" rx="14" ry="8" fill="#F29E86" opacity=".45"/>
+
+    <!-- eyes: happy crescents -->
+    <path d="M160 210c6-7 16-7 22 0M218 210c6-7 16-7 22 0" fill="none" stroke="#1F2422" stroke-width="4"/>
+    <!-- brows -->
+    <path d="M156 184c8-5 20-6 28-2M216 182c8-4 20-3 28 2" fill="none" stroke="#1F2422" stroke-width="3.5"/>
+
+    <!-- round gold glasses -->
+    <g fill="rgba(255,255,255,.18)" stroke="#C99A3A" stroke-width="3.5">
+      <circle cx="171" cy="210" r="23"/>
+      <circle cx="229" cy="210" r="23"/>
+    </g>
+    <path d="M194 207c4-4 8-4 12 0M148 206l-12-4M252 206l12-4" fill="none" stroke="#C99A3A" stroke-width="3"/>
+    <path d="M158 198a16 16 0 0 1 8-6M216 198a16 16 0 0 1 8-6" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/>
+
+    <!-- nose -->
+    <path d="M200 222c-3 8-4 14 2 16" fill="none" stroke="#D99B74" stroke-width="3"/>
+    <!-- big smile with teeth -->
+    <path d="M170 248c10 26 50 26 60 0z" fill="#8E3B2E"/>
+    <path d="M172 249h56c-2 6-6 10-11 11h-34c-5-1-9-5-11-11z" fill="#FFFDF8"/>
+    <path d="M186 266c8 4 20 4 28 0" fill="none" stroke="#D9675A" stroke-width="5"/>
+
+    <!-- waving arm (right of picture): black sleeve, light-blue cuff -->
+    <path d="M292 380c26-28 40-70 44-116" fill="none" stroke="#2B302E" stroke-width="42"/>
+    <path d="M336 276l2-18" fill="none" stroke="#B9D2E8" stroke-width="44"/>
+    <!-- hand -->
+    <g fill="#F4CDA9">
+      <ellipse cx="342" cy="236" rx="20" ry="22"/>
+      <rect x="326" y="198" width="9" height="28" rx="4.5" transform="rotate(-12 330 212)"/>
+      <rect x="336" y="192" width="9" height="30" rx="4.5" transform="rotate(-4 340 207)"/>
+      <rect x="346" y="194" width="9" height="30" rx="4.5" transform="rotate(6 350 209)"/>
+      <rect x="355" y="202" width="8" height="26" rx="4" transform="rotate(16 359 215)"/>
+      <rect x="318" y="228" width="9" height="24" rx="4.5" transform="rotate(-50 322 240)"/>
+    </g>
+    <!-- motion ticks -->
+    <path d="M372 196l10-8M378 222h14M310 190l-6-10" stroke="#E97845" stroke-width="4" fill="none"/>
+  </g>
+</svg>

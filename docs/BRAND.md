@@ -63,19 +63,24 @@ All are SIL OFL 1.1 (see CREDITS.md). Headings are large with tight tracking
 
 ## Abu, the character
 
-The supplied original is the reference. Keep in every pose:
+The standard figure is `assets/brand/abu/abu-default.svg` (flat vector, drawn
+2026-12-18 from the author's photo). Keep in every pose:
 
-- black, shoulder-length, slightly wavy hair
-- round gold-rimmed glasses
-- the same face shape and features
-- the light blue cardigan (`--abu-blue`)
+- black, shoulder-length hair with a centre part, a few wind-blown strands
+- round gold-rimmed glasses (#C99A3A)
+- the same face shape, closed-eye smile and open grin
+- the light blue jacket (#B9D2E8) with black outer shell (#2B302E)
 - a warm, natural expression
+
+Flat colours only, no outlines on the body, no gradients inside the figure.
+The two strands on top double as a nod to the bug's antennae; keep them.
 
 Poses, scenes, props and outfits layered over the cardigan may change. Do not
 redraw Abu as a different person per section, and do not generate new Abu art
 without checking it against the reference.
 
-Library and file names: `assets/brand/abu/README.md`.
+Library and file names: `assets/brand/abu/README.md`. New poses should reuse the
+head from abu-default.svg so the face stays identical.
 
 Where Abu appears:
 

@@ -44,11 +44,11 @@ def latest_episode():
  art=json.loads('{'+(ROOT/'js/podcast-artwork.js').read_text().split('{',1)[1].rsplit('}',1)[0]+'}')
  return {'number':number,'title':title,'zh_meta':f'{day.year} 年 {day.month} 月 {day.day} 日 · {minutes} 分钟','en_meta':f'{day:%b} {day.day}, {day.year} · {minutes} min','art':art.get(ep['link'],'assets/podcast/podcast-cover.webp')}
 # Abu, the site's character. Drop the approved artwork at this path (transparent PNG/WebP,
-# portrait) and re-run this script; until then the hero shows the podcast cover photo.
-ABU_ART='assets/brand/abu/abu-default.webp'
+# portrait) and re-run this script. Currently a hand-drawn SVG; until then the hero shows the podcast cover photo.
+ABU_ART='assets/brand/abu/abu-default.svg'
 def hero_art():
  if (ROOT/ABU_ART).exists():
-  img='<div class="wc-portrait"><img src="'+ABU_ART+'" width="1000" height="1250" alt="Abu, the site\'s cartoon character" data-alt-zh="阿布的卡通形象" data-alt-en="Abu, the site\'s cartoon character" fetchpriority="high"/></div>'
+  img='<div class="wc-portrait"><img src="'+ABU_ART+'" width="400" height="500" alt="Abu, the site\'s cartoon character" data-alt-zh="阿布的卡通形象" data-alt-en="Abu, the site\'s cartoon character" fetchpriority="high"/></div>'
  else:
   img='<div class="wc-portrait is-photo"><img src="assets/podcast/podcast-cover.webp" width="800" height="800" alt="" fetchpriority="high"/></div>'
  return ('<figure class="wc-hero-art"><img class="wc-bug-float" src="assets/brand/bug.svg" width="46" height="46" alt=""/>'+img+

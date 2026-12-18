@@ -32,7 +32,7 @@ Georgia、宋体等只是 `font-family` 里的系统后备字体，由读者设�
 | Files | Origin | License / rights |
 | --- | --- | --- |
 | `assets/brand/bug.svg`, the 404 magnifier drawing | Drawn as SVG for this site, 2026-12-18 | Original work owned by the site author |
-| `assets/brand/abu/*` (Abu character, when added) | Author-supplied character artwork | Owned by the site author |
+| `assets/brand/abu/abu-default.svg` (Abu character) | Drawn as SVG for this site, 2026-12-18, from the author's own photo | Original work owned by the site author |
 | `assets/illustrations/*.svg` (essays, work page) | Drawn by hand as SVG for this site, 2026-10-31 | Original work owned by the site author; no third-party elements |
 | `assets/projects/*.svg`, `assets/quant/*.svg`, `assets/icons/icon-attentionstudio.svg`, `assets/icons/icon-vocut.svg` | Self-made SVG icons | Owned by the site author |
 | `assets/icons/icon-*.png` | Author's own app icons | Owned by the site author |
