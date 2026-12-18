@@ -45,13 +45,16 @@ def latest_episode():
  return {'number':number,'title':title,'zh_meta':f'{day.year} 年 {day.month} 月 {day.day} 日 · {minutes} 分钟','en_meta':f'{day:%b} {day.day}, {day.year} · {minutes} min','art':art.get(ep['link'],'assets/podcast/podcast-cover.webp')}
 # Abu, the site's character. Drop the approved artwork at this path (transparent PNG/WebP,
 # portrait) and re-run this script. Currently a hand-drawn SVG; until then the hero shows the podcast cover photo.
-ABU_ART='assets/brand/abu/abu-default.svg'
+ABU_ART='assets/brand/abu/abu-portrait.webp'
+# Homepage banner: Abu above Yosemite (author-supplied watercolor).
+BANNER='assets/brand/abu/abu-yosemite-banner.webp'
+BANNER_SMALL='assets/brand/abu/abu-yosemite-banner-900.webp'
 def hero_art():
  if (ROOT/ABU_ART).exists():
-  img='<div class="wc-portrait"><img src="'+ABU_ART+'" width="400" height="500" alt="Abu, the site\'s cartoon character" data-alt-zh="阿布的卡通形象" data-alt-en="Abu, the site\'s cartoon character" fetchpriority="high"/></div>'
+  img='<div class="wc-portrait is-art"><img src="'+ABU_ART+'" width="1200" height="1200" alt="Watercolor portrait of Abu in a blue jacket, mountains behind" data-alt-zh="阿布的水彩画像：蓝色外套，背后是雪山" data-alt-en="Watercolor portrait of Abu in a blue jacket, mountains behind" fetchpriority="high"/></div>'
  else:
   img='<div class="wc-portrait is-photo"><img src="assets/podcast/podcast-cover.webp" width="800" height="800" alt="" fetchpriority="high"/></div>'
- return ('<figure class="wc-hero-art"><img class="wc-bug-float" src="assets/brand/bug.svg" width="46" height="46" alt=""/>'+img+
+ return ('<figure class="wc-hero-art">'+img+
   '<p class="wc-sticker wc-sticker--a"><b>STATUS</b>'+bi('还在调试人生','debugging life')+'</p>'
   '<p class="wc-sticker wc-sticker--b"><b>WORST CASE</b>'+bi('出个 Bug 而已','it\'s just a bug')+'</p></figure>')
 def build_now():
@@ -68,12 +71,15 @@ def build_now():
 def build():
  ep=latest_episode()
  h=['<div class="wc-home">']
- # 01 Hero
- h.append('<header class="wc-hero"><div><p class="wc-kicker">'+bi('你好，我是阿布','Hello, I\'m Abu')+'</p>'
-  '<h1>'+bi('生活<span class="wc-strike">没有</span><br/>说明书。','Life doesn\'t come with a <span class="wc-strike">user manual.</span>')+'</h1>'
-  '<p class="wc-hero-lede">'+bi('所以我写代码、做研究、学英语、往山里走，偶尔也把东西弄坏。大不了就出个 Bug，生活还在继续。','So I build, explore, learn and occasionally break things. Worst case, it\'s a bug, and life keeps going.')+'</p>'
+ # 01 Hero: Abu's watercolor banner, then the real text (the banner's lettering is repeated in alt text).
+ alt_en='Watercolor of Abu sitting on a granite ledge above Yosemite Valley with a backpack and a water bottle reading Build, Break, Learn, Repeat. Lettering: worstCaseAbug. Still curious. Still experimenting.'
+ alt_zh='阿布坐在优胜美地山谷上方的花岗岩上，身边是背包和写着 Build Break Learn Repeat 的水壶。画上的字：worstCaseAbug. Still curious. Still experimenting.'
+ h.append('<header class="wc-hero wc-hero--banner"><figure class="wc-banner"><img src="'+BANNER+'" srcset="'+BANNER_SMALL+' 900w, '+BANNER+' 1672w" sizes="(max-width: 1260px) 100vw, 1180px" width="1672" height="941" alt="'+alt_en+'" data-alt-en="'+alt_en+'" data-alt-zh="'+alt_zh+'" fetchpriority="high"/></figure>'
+  '<div class="wc-hero-text"><div><p class="wc-kicker">'+bi('你好，我是阿布','Hello, I\'m Abu')+'</p>'
+  '<h1>'+bi('生活<span class="wc-strike">没有</span>说明书。','Life doesn\'t come with a <span class="wc-strike">user manual.</span>')+'</h1></div>'
+  '<div><p class="wc-hero-lede">'+bi('所以我写代码、做研究、学英语、往山里走，偶尔也把东西弄坏。大不了就出个 Bug，生活还在继续。','So I build, explore, learn and occasionally break things. Worst case, it\'s a bug, and life keeps going.')+'</p>'
   '<div class="wc-hero-actions"><a class="wc-button" href="#story">'+bi('走进我的世界','Explore my world')+' <span aria-hidden="true">→</span></a><a class="wc-more" href="book.html">'+bi('读那本书','Read the book')+'</a></div>'
-  '<p class="wc-hero-meta"><span>'+bi('现居加州某处','Based somewhere in California')+'</span><span>'+bi('来自中国','Originally from China')+'</span><span>'+bi('程序员 · 探索者','Engineer · explorer')+'</span></p></div>'+hero_art()+'</header>')
+  '<p class="wc-hero-meta"><span>'+bi('现居加州某处','Based somewhere in California')+'</span><span>'+bi('来自中国','Originally from China')+'</span><span>'+bi('程序员 · 探索者','Engineer · explorer')+'</span></p></div></div></header>')
  h.append('<p class="wc-motto" aria-label="Topics"><span>LIFE</span><span>LANGUAGE</span><span>AI</span><span>QUANT</span><span>CREATION</span><span>EXPLORATION</span></p>')
  # 02 Story
  story=[('过去','BEFORE','软件工程师','Software engineer','在智能交通领域做了多年算法和工程。','Years of algorithms and engineering in intelligent transportation.',''),
