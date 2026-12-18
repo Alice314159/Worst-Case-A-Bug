@@ -481,3 +481,88 @@ html[data-lang="zh"] .fn-part p { line-height: 1.95; }
 .wc-pose img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 18px 40px -26px rgba(48,59,52,.5); transform: rotate(-3deg); }
 @media (max-width: 900px) { .wc-pose { width: 96px; top: 16px; } }
 @media (max-width: 600px) { .wc-pose { display: none; } }
+
+/* ── Handwritten annotation layer (Caveat, SIL OFL) ─────────────────── */
+:root { --font-hand: "Caveat", "Comic Neue", cursive; }
+.wc-annot { position: absolute; z-index: 3; display: inline-flex; align-items: flex-start; gap: 2px; font-family: var(--font-hand); font-weight: 600; font-size: clamp(20px, 2vw, 26px); line-height: 1; color: var(--bug); text-shadow: 0 0 8px rgba(245, 240, 230, 1), 0 0 3px rgba(245, 240, 230, 1), 0 0 1px rgba(245, 240, 230, 1); pointer-events: none; white-space: nowrap; }
+.wc-annot-arrow { width: 46px; height: 32px; flex: none; fill: none; stroke: var(--bug); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.wc-annot--tr { top: 10px; right: 12px; transform: rotate(-4deg); flex-direction: row-reverse; }
+.wc-annot--tr .wc-annot-arrow { transform: scaleX(-1) rotate(-10deg); margin-top: 14px; }
+.wc-annot--bl { bottom: 14px; left: 14px; transform: rotate(-3deg); flex-direction: column-reverse; }
+.wc-annot--bl .wc-annot-arrow { transform: rotate(-150deg); margin-left: 30px; }
+.wc-annot--tl { top: 12px; left: 12px; transform: rotate(-5deg); }
+.wc-annot--tl .wc-annot-arrow { margin-top: 12px; }
+.wc-annot--br { bottom: 12px; right: 12px; transform: rotate(3deg); flex-direction: row-reverse; align-items: flex-end; }
+.wc-annot--br .wc-annot-arrow { transform: scale(-1, -1); margin-bottom: 10px; }
+html[data-lang="zh"] .wc-annot { font-family: var(--font-hand), "Noto Sans SC", sans-serif; font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; }
+
+/* ── Life page ─────────────────────────────────────────────────────── */
+.life-hero h1 { margin: 0 0 20px; font-size: clamp(42px, 6vw, 84px) !important; line-height: 1 !important; letter-spacing: -.045em !important; font-weight: 600 !important; }
+html[data-lang="zh"] .life-hero h1 { line-height: 1.2 !important; letter-spacing: 0 !important; }
+.life-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.life-jump a { padding: 8px 16px; border-radius: var(--radius-button); border: 1px solid var(--line); background: var(--paper-card); color: var(--ink); text-decoration: none; font-size: 14px; }
+.life-jump a:hover { border-color: var(--ink); color: var(--ink); }
+.life-map { margin-top: clamp(48px, 6vw, 80px); }
+.life-map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+.life-map-legend { display: flex; align-items: center; gap: 8px 14px; margin: 0; font-family: var(--font-code); font-size: 11px; color: var(--ink-2); }
+.life-map-legend > .is-visited, .life-map-legend > .is-route { display: inline-block; width: 18px; height: 12px; border-radius: 3px; }
+.life-map-legend .is-visited { background: var(--abu-blue-tint); border: 1px solid var(--abu-blue); }
+.life-map-legend .is-route { height: 0; border-top: 2px dashed var(--bug); border-radius: 0; }
+.life-map-figure { position: relative; margin: 14px 0 0; padding: clamp(12px, 2vw, 24px); border-radius: 28px; background: var(--paper-card); border: 1px solid var(--line); }
+.life-map-svg { display: block; width: 100%; height: auto; }
+.life-state { fill: #EFE8DA; stroke: #CFC4AE; stroke-width: 1; }
+.life-state.is-visited { fill: var(--abu-blue-tint); stroke: #8FB0CC; }
+.life-route { fill: none; stroke: var(--bug); stroke-width: 2.5; stroke-dasharray: 7 7; stroke-linecap: round; }
+.life-pin circle:first-child { fill: rgba(233, 120, 69, .18); stroke: var(--bug); stroke-width: 2; }
+.life-pin-dot { fill: var(--bug-ink); }
+.life-pin-name { font-family: var(--font-heading); font-size: 17px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper-card); stroke-width: 4px; }
+.life-pin-date { font-family: var(--font-code); font-size: 12px; fill: var(--bug-ink); paint-order: stroke; stroke: var(--paper-card); stroke-width: 4px; }
+.life-map-figure figcaption { margin-top: 8px; font-family: var(--font-code); font-size: 10px; color: var(--ink-2); text-align: right; }
+.life-map-figure .wc-annot--bl { bottom: 40px; left: 28px; }
+.life-diary { margin-top: var(--section-gap); }
+.life-timeline { list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 2px solid var(--line); display: grid; gap: 22px; }
+.life-entry { position: relative; }
+.life-entry::before { content: ""; position: absolute; left: -36px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.life-entry[data-kind="photo"]::before { background: var(--bug); border-color: var(--bug); }
+.life-entry time { display: block; margin-bottom: 8px; font-family: var(--font-code); font-size: 12px; letter-spacing: .08em; color: var(--bug-ink); }
+.life-entry-card { max-width: 860px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: center; padding: 14px; border-radius: var(--radius-card); background: var(--paper-card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform var(--t-normal), box-shadow var(--t-normal); }
+.life-entry-card:hover { color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow-card); }
+.life-entry-card figure { position: relative; margin: 0; overflow: hidden; border-radius: 12px; aspect-ratio: 4 / 3; }
+.life-entry-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+.life-entry-card:hover img { transform: scale(1.03); }
+.life-entry-card figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; border-radius: 6px; background: rgba(245, 240, 230, .92); font-family: var(--font-code); font-size: 10px; letter-spacing: .08em; }
+.life-entry[data-kind="photo"] figcaption { background: var(--bug); color: #fff; }
+.life-entry-place { margin: 0 0 6px !important; font-family: var(--font-heading); font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
+.life-entry-card p { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.7; }
+@media (max-width: 700px) {
+  .life-entry-card { grid-template-columns: 1fr; gap: 12px; }
+  .life-timeline { padding-left: 20px; }
+  .life-entry::before { left: -28px; }
+  .life-pin-name { font-size: 34px; }
+  .life-pin-date { font-size: 26px; }
+  .life-pin circle:first-child { r: 14; }
+}
+
+.wc-photo .wc-annot, .wc-project .wc-annot { z-index: 3; }
+.wc-project--lead { position: relative; }
+.about-art--abu { position: relative; }
+.about-art--abu .wc-annot--bl { bottom: 56px; left: -18px; }
+
+/* Bug easter egg (js/bug-egg.js) */
+.wc-egg { position: relative; display: inline-flex; vertical-align: middle; margin-left: .35em; padding: 4px; border: 0; background: none; cursor: pointer; line-height: 0; }
+.wc-egg img { width: 18px; height: 18px; transition: transform var(--t-fast); }
+.wc-egg--hide img { width: 14px; height: 14px; opacity: .55; transform: rotate(24deg); }
+.wc-egg:hover img, .wc-egg:focus-visible img { opacity: 1; transform: rotate(-12deg) scale(1.2); }
+.wc-egg.is-talking img { animation: wc-wiggle 420ms ease; opacity: 1; }
+.wc-egg-bubble { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 30; width: max-content; max-width: 240px; padding: 8px 12px; border-radius: 12px; background: var(--ink); color: var(--paper); font-family: var(--font-body); font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; text-align: left; white-space: normal; transform: translate(-50%, 4px); opacity: 0; pointer-events: none; transition: opacity var(--t-fast), transform var(--t-fast); }
+.wc-egg-bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--ink); }
+.wc-egg.is-talking .wc-egg-bubble { opacity: 1; transform: translate(-50%, 0); }
+.wc-egg--foot { margin: 0 8px 0 0; }
+.wc-egg--foot .wc-egg-bubble { left: 0; transform: translate(0, 4px); }
+.wc-egg--foot.is-talking .wc-egg-bubble { transform: translate(0, 0); }
+.wc-egg--foot .wc-egg-bubble::after { left: 14px; }
+.site-footer-bottom > span:first-of-type { display: inline-flex; align-items: center; }
+@keyframes wc-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-18deg); } 50% { transform: rotate(14deg); } 75% { transform: rotate(-8deg); } }
+.wc-egg img { flex: none; max-width: none; }
+.site-footer .wc-egg-bubble { background: var(--paper); color: var(--ink); }
+.site-footer .wc-egg-bubble::after { border-top-color: var(--paper); }
