@@ -49,6 +49,8 @@ ABU_ART='assets/brand/abu/abu-portrait.webp'
 # Homepage banner: Abu above Yosemite (author-supplied watercolor).
 BANNER='assets/brand/abu/abu-yosemite-banner.webp'
 BANNER_SMALL='assets/brand/abu/abu-yosemite-banner-900.webp'
+ARROW='<svg class="wc-annot-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c18 2 34 10 44 26M48 32l-10-2M48 32l1-10"/></svg>'
+def annot(zh,en,pos='tr'):return '<span class="wc-annot wc-annot--'+pos+'">'+bi(zh,en)+ARROW+'</span>'
 def hero_art():
  if (ROOT/ABU_ART).exists():
   img='<div class="wc-portrait is-art"><img src="'+ABU_ART+'" width="1200" height="1200" alt="Watercolor portrait of Abu in a blue jacket, mountains behind" data-alt-zh="阿布的水彩画像：蓝色外套，背后是雪山" data-alt-en="Watercolor portrait of Abu in a blue jacket, mountains behind" fetchpriority="high"/></div>'
@@ -95,7 +97,7 @@ def build():
    '<ul class="wc-tags">'+''.join('<li>'+t+'</li>' for t in tags)+'</ul></a>')
  loop='<ol class="wc-process"><li>'+bi('拍下来','Capture')+'</li><li>'+bi('读懂它','Understand')+'</li><li>'+bi('记住它','Remember')+'</li></ol>'
  h.append('<section id="build"><div class="wc-section-head"><div><p class="wc-kicker">03 · Build</p><h2>'+bi('我做的东西','Things I build')+'</h2></div><p>'+bi('从生活里的小麻烦出发的真实产品。每个都标明了现在走到哪一步。','Real products that started from small, everyday friction, each marked with where it stands today.')+'</p><a class="wc-more" href="products.html">'+bi('全部作品','All products')+'</a></div><div class="wc-build-grid">'+
-  project(' wc-project--lead','products/readshot.html','assets/icons/icon-readshot.webp','ReadShot','testing','测试中 · Android Beta','Testing · Android beta','把读到的英文拍下来，读懂、收藏，再慢慢复习。','Capture English worth keeping, understand it, save it and come back to it.',['Android','OCR','Language'],loop)+
+  project(' wc-project--lead','products/readshot.html','assets/icons/icon-readshot.webp','ReadShot','testing','测试中 · Android Beta','Testing · Android beta','把读到的英文拍下来，读懂、收藏，再慢慢复习。','Capture English worth keeping, understand it, save it and come back to it.',['Android','OCR','Language'],loop+annot('可以下载试用了','try the beta!','br'))+
   project('','products/medtime.html','assets/icons/icon-medreminder.webp','MedTime','building','开发中','Building','给家人用的吃药提醒：吃什么、几点吃、还剩多少。','Medication reminders for family: which pills, when, and how many are left.',['Android','Reminders'])+
   project('','products/photoflow.html','assets/icons/icon-photoflow.webp','PhotoFlow','released','源码已公开','Source released','macOS 上的本地选片工具，支持 RAW，原图不动。','Local photo culling for macOS, RAW included, originals untouched.',['macOS','RAW','Local-first'])+
   project(' wc-project--wide','products/strideread.html','assets/icons/icon-strideread.webp' if (ROOT/'assets/icons/icon-strideread.webp').exists() else 'assets/icons/icon-lexigo.webp','StrideRead','building','开发中','Building','把英文书读完的阅读器：点词看语境释义，难句交给 AI 拆解，眼睛累了就换成听。','A reader for finishing English books: tap a word for its meaning in context, let AI unpack a hard sentence, switch to listening.',['Android','AI explanations','Read-along'])+
@@ -125,7 +127,7 @@ def build():
   ('E21','Big Bend 的银河','Big Bend under the Milky Way','床垫漏气的夜里，抬头满天星。','A leaking air mattress and a sky full of stars.')]
  h.append('<section id="life"><div class="wc-section-head"><div><p class="wc-kicker">06 · Life &amp; beyond</p><h2>'+bi('屏幕之外的世界。','The world beyond the screen.')+'</h2></div><p>'+bi('美国日常、ESL 课堂、文化差异、徒步和摄影。照片是我自己拍的。','Daily life in the US, ESL class, culture shock, trails and photos. The photos are my own.')+'</p><a class="wc-more" href="journal.html">'+bi('生活记录','Life journal')+'</a></div><div class="wc-life">'
   '<figure class="wc-photo wc-photo--a"><img src="assets/podcast/redwoods/charred-canopy.webp" width="1201" height="1800" loading="lazy" alt="Looking up at dark redwood trunks with green growth" data-alt-zh="仰望红杉：深色树干与沿干生长的绿色枝叶" data-alt-en="Looking up at dark redwood trunks with green growth"/><figcaption>REDWOODS · CA</figcaption></figure>'
-  '<figure class="wc-photo wc-photo--b"><img src="assets/podcast/redwoods/new-shoot.webp" width="1200" height="853" loading="lazy" alt="A green shoot against blackened bark" data-alt-zh="焦黑树皮上的一簇绿色新枝" data-alt-en="A green shoot against blackened bark"/><figcaption>'+bi('焦黑之后','After the fire')+'</figcaption></figure>'
+  '<figure class="wc-photo wc-photo--b"><img src="assets/podcast/redwoods/new-shoot.webp" width="1200" height="853" loading="lazy" alt="A green shoot against blackened bark" data-alt-zh="焦黑树皮上的一簇绿色新枝" data-alt-en="A green shoot against blackened bark"/><figcaption>'+bi('焦黑之后','After the fire')+'</figcaption>'+annot('烧过了，还在长','still growing','tl')+'</figure>'
   '<figure class="wc-photo wc-photo--c"><img src="assets/podcast/redwoods/hollow-trunk.webp" width="1201" height="1800" loading="lazy" alt="A hollow at the base of a large redwood trunk" data-alt-zh="红杉树干基部的空洞" data-alt-en="A hollow at the base of a large redwood trunk"/><figcaption>'+bi('空心','Hollow')+'</figcaption></figure>'
   '<div class="wc-life-notes">'+''.join('<a href="podcast.html"><time>PODCAST · '+n+'</time><h3>'+bi(tz,te)+'</h3><p>'+bi(pz,pe)+'</p></a>' for n,tz,te,pz,pe in notes)+'</div></div></section>')
  # 07 Currently
