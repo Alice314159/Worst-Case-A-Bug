@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#303B34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>worstCaseAbug bug mark</title>
+  <!-- antennae -->
+  <path d="M27 15c-2-5-5-7-8-7M37 15c2-5 5-7 8-7"/>
+  <!-- legs -->
+  <path d="M19 30l-8-4M18 39H9M20 47l-7 6M45 30l8-4M46 39h9M44 47l7 6"/>
+  <!-- head -->
+  <circle cx="32" cy="19" r="6.5" fill="#303B34"/>
+  <!-- body -->
+  <ellipse cx="32" cy="39" rx="14" ry="16" fill="#E97845"/>
+  <path d="M32 24v31"/>
+  <circle cx="25.5" cy="35" r="2.4" fill="#303B34" stroke="none"/>
+  <circle cx="38.5" cy="44" r="2.4" fill="#303B34" stroke="none"/>
+  <circle cx="26" cy="46" r="1.8" fill="#303B34" stroke="none"/>
+</svg>

@@ -17,11 +17,25 @@
     const release = window.appDownloads?.[container.dataset.appDownloads];
     const files = Array.isArray(release?.files) ? release.files.filter(file => file && safeURL(file.url) && platformNames[file.platform]) : [];
     const releaseUrl = safeURL(release?.releaseUrl);
-    if (!files.length) continue;
+    const projectUrl = safeURL(release?.projectUrl);
+    const hasStatus = release?.statusZh || release?.statusEn;
+    if (!files.length && !releaseUrl && !projectUrl && !hasStatus) continue;
     const heading = document.createElement('div'); heading.className = 'download-heading';
-    const title = document.createElement('h2'); bilingual(title, '下载与安装', 'Download & install'); heading.append(title);
+    const title = document.createElement('h2'); bilingual(title, files.length || releaseUrl ? '下载与安装' : projectUrl ? '项目介绍' : '产品状态', files.length || releaseUrl ? 'Download & install' : projectUrl ? 'Project overview' : 'Product status'); heading.append(title);
     if (release.version) { const version = document.createElement('span'); version.className = 'download-version'; version.textContent = `v${String(release.version).replace(/^v/, '')}`; heading.append(version); }
     container.append(heading);
+    if (!files.length) {
+      if (releaseUrl || projectUrl) {
+        const project = document.createElement('a'); project.className = 'studio-button'; project.href = releaseUrl || projectUrl; project.rel = 'noopener noreferrer';
+        bilingual(project, releaseUrl ? '前往 GitHub 下载 ↗' : '查看 GitHub 项目 ↗', releaseUrl ? 'Download on GitHub ↗' : 'View project on GitHub ↗');
+        container.append(project);
+      }
+      if (hasStatus) {
+        const status = document.createElement('p'); status.className = 'download-notes'; bilingual(status, release.statusZh || release.statusEn, release.statusEn || release.statusZh); container.append(status);
+      }
+      container.hidden = false;
+      continue;
+    }
     const list = document.createElement('div'); list.className = 'download-files';
     for (const file of files) {
       const row = document.createElement('article'); row.className = 'download-file';
