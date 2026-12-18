@@ -374,3 +374,25 @@ html[data-lang="zh"] .wc-hero-lede { max-width: 26em; line-height: 1.9; }
 /* Inner-page headings: a touch more weight so Space Grotesk reads as the brand voice. */
 [data-main] h1 { font-weight: 500; }
 html[data-lang="zh"] .wc-note h3 { font-size: clamp(21px, 2.2vw, 26px); }
+
+/* About timeline (V1.5) */
+.about-timeline { margin: clamp(56px, 8vw, 96px) 0; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px clamp(32px, 6vw, 80px); }
+.about-timeline > .wc-kicker, .about-timeline > h2, .about-timeline > .about-timeline-more { grid-column: 1; }
+.about-timeline > h2 { margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
+html[data-lang="zh"] .about-timeline > h2 { line-height: 1.35 !important; }
+.about-timeline > .wc-timeline { grid-column: 2; grid-row: 1 / span 4; }
+.about-timeline-more { margin: 8px 0 0; }
+@media (max-width: 760px) { .about-timeline { grid-template-columns: 1fr; } .about-timeline > .wc-timeline { grid-column: 1; grid-row: auto; margin-top: 16px; } }
+
+/* Now page (V1.5) */
+.wc-nowpage h1 { margin: 0 0 20px; font-size: clamp(44px, 6vw, 80px) !important; line-height: 1 !important; letter-spacing: -.045em !important; font-weight: 600 !important; }
+html[data-lang="zh"] .wc-nowpage h1 { line-height: 1.2 !important; letter-spacing: 0 !important; }
+.wc-now-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.wc-now-list article { padding: 28px; border-radius: var(--radius-card); background: var(--paper-card); border: 1px solid var(--line); }
+.wc-now-list article:nth-child(1) { background: var(--abu-blue-tint); border-color: transparent; }
+.wc-now-key { margin: 0 0 14px; font-family: var(--font-code); font-size: 11px; letter-spacing: .14em; color: var(--bug-ink); }
+.wc-now-list h2 { margin: 0 0 10px; font-size: 26px; letter-spacing: -.02em; }
+.wc-now-list p { margin: 0 0 18px; color: var(--ink-2); line-height: 1.7; }
+.wc-now-list .wc-tags a { color: var(--ink); }
+.wc-nowpage .wc-now-foot { margin-top: 32px; font-family: var(--font-body); font-size: 15px; }
+@media (max-width: 760px) { .wc-now-list { grid-template-columns: 1fr; } }

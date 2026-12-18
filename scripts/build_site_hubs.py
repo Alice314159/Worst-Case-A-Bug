@@ -54,6 +54,17 @@ def hero_art():
  return ('<figure class="wc-hero-art"><img class="wc-bug-float" src="assets/brand/bug.svg" width="46" height="46" alt=""/>'+img+
   '<p class="wc-sticker wc-sticker--a"><b>STATUS</b>'+bi('还在调试人生','debugging life')+'</p>'
   '<p class="wc-sticker wc-sticker--b"><b>WORST CASE</b>'+bi('出个 Bug 而已','it\'s just a bug')+'</p></figure>')
+def build_now():
+ """now.html: the fuller version of the homepage's Currently block. Edit NOW and re-run."""
+ NOW=[('LEARNING','学英语和表达','English & communication','ESL 课堂之后，继续练听和说；把读到的句子拍下来复习。','After ESL class, still practising listening and speaking, and reviewing sentences I photograph.',[('products/readshot.html','ReadShot'),('products/sona.html','Sona')]),
+  ('BUILDING','AI 驱动的小应用','Small AI-powered apps','ReadShot 在 Android 测试；StrideRead 和 MedTime 在开发中。','ReadShot is in Android beta; StrideRead and MedTime are being built.',[('products/strideread.html','StrideRead'),('products/medtime.html','MedTime')]),
+  ('EXPLORING','加州的户外','California’s outdoors','红杉林、国家公园，还有路上的小发现。','Redwood forests, national parks and small finds along the way.',[('journal.html#trails','Trail notes'),('podcast/redwoods.html','Under the Redwoods')]),
+  ('THINKING','量化策略','Quantitative strategies','ETF 轮动、市场状态识别，以及模型什么时候会失效。','ETF rotation, regime detection, and when models stop working.',[('quant/etf-rotation.html','ETF Rotation'),('quant/market-regimes.html','Market Regimes')])]
+ body='<section class="wc-nowpage"><p class="wc-kicker">Now · '+bi('更新于 2026 年 12 月','Updated Dec 2026')+'</p><h1>'+bi('最近，我在……','Currently, I’m…')+'</h1><p class="wc-hero-lede">'+bi('一个还在进行的实验的实时快照。不用等正式文章，这里会随时更新。','A living snapshot of an ongoing experiment, updated whenever something changes, no formal post needed.')+'</p><div class="wc-now-list">'
+ for k,hz,he,pz,pe,links in NOW:
+  body+='<article><p class="wc-now-key">'+k+'</p><h2>'+bi(hz,he)+'</h2><p>'+bi(pz,pe)+'</p><ul class="wc-tags">'+''.join('<li><a href="'+h+'">'+t+' ↗</a></li>' for h,t in links)+'</ul></article>'
+ body+='</div><p class="wc-now-foot"><span>'+bi('想法、反馈或者只是打个招呼：','Ideas, feedback, or just hello: ')+'<a href="mailto:hello.worstcaseabug@gmail.com">hello.worstcaseabug@gmail.com</a></span></p></section>'
+ make('now.html','now','现在','Now',body)
 def build():
  ep=latest_episode()
  h=['<div class="wc-home">']
@@ -116,9 +127,10 @@ def build():
  h.append('<section class="wc-now" id="now"><div class="wc-section-head"><div><p class="wc-kicker">07 · Currently</p><h2>'+bi('最近，我在……','Currently, I\'m…')+'</h2></div></div><dl class="wc-now-grid">'+
   ''.join('<div><dt>'+k+'</dt><dd>'+bi(z,e)+'</dd></div>' for k,z,e in now)+'</dl>'
   '<a class="wc-latest" href="podcast.html"><img src="'+escape(ep['art'])+'" width="72" height="72" alt="" loading="lazy"/><div><span class="eyebrow">'+bi('最新一期播客 · '+escape(ep['number']),'Latest episode · '+escape(ep['number']))+'</span><h3 lang="zh-CN">'+escape(ep['title'])+'</h3><p>'+bi(ep['zh_meta'],ep['en_meta'])+'</p></div><span aria-hidden="true">↗</span></a>'
-  '<p class="wc-now-foot"><span>'+bi('一个还在进行的实验的实时快照。','A living snapshot of an ongoing experiment.')+'</span><span>'+bi('更新于 2026 年 12 月','Updated Dec 2026')+'</span></p></section>')
+  '<p class="wc-now-foot"><span>'+bi('一个还在进行的实验的实时快照。','A living snapshot of an ongoing experiment.')+'</span><a class="wc-more" href="now.html">'+bi('更多近况','More on the Now page')+'</a></p></section>')
  h.append('</div>')
  make('index.html','home','首页','Home',''.join(h))
+ build_now()
  for path,target in REDIRECTS.items():redirect(path,target)
  update_all()
 if __name__=='__main__':build()

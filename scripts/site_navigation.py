@@ -3,7 +3,7 @@ site footer, brand fonts and the brand.css link, applied to every page."""
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
-SECTIONS={'create':[('podcast','播客','Podcast','podcast.html'),('writing','书与写作','Writing','writing.html')]}
+SECTIONS={'create':[('podcast','播客','Podcast','podcast.html'),('writing','书与写作','Books & writing','writing.html')]}
 SECTION_OF={}
 MAIN=[('home','首页','Home','index.html'),('life','生活','Life','journal.html'),('build','作品','Build','products.html'),('think','研究','Think','quant.html'),('create','创作','Create','podcast.html'),('about','关于','About','about.html')]
 ICONS={'rss':'<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none"/>',
@@ -18,7 +18,8 @@ def icon(name):return BeautifulSoup('<svg aria-hidden="true" viewBox="0 0 24 24"
 VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v1'}
 # Brand fonts, all SIL OFL 1.1. Noto Serif SC stays for books, poems and podcast scripts.
 FONTS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap'
-GROUPS={'home':'home','work':'build','products':'build','quant':'think','stories':'create','podcast':'create','books':'create','writing':'create','poems':'create','journal':'life','about':'about'}
+CREATE_PAGES=('podcast','writing')
+GROUPS={'home':'home','work':'build','products':'build','quant':'think','stories':'create','podcast':'create','books':'create','writing':'create','poems':'create','journal':'life','about':'about','now':'about'}
 WORDMARK='<span class="site-wordmark">worstCase<b>Abug</b><i>.</i></span>'
 def brand(soup,prefix):
  """Bug mark, worstCaseAbug wordmark and language toggle at the start of the header."""
@@ -31,7 +32,7 @@ def brand(soup,prefix):
   '<button aria-label="Switch to Chinese" class="site-lang-toggle" data-lang-toggle="" type="button">中文</button>'
   '</div>','html.parser')
 FOOTER_LINKS=[
- ('探索','Explore',[('生活','Life','journal.html'),('作品','Build','products.html'),('量化研究','Think','quant.html'),('关于','About','about.html')]),
+ ('探索','Explore',[('生活','Life','journal.html'),('作品','Build','products.html'),('量化研究','Think','quant.html'),('现在','Now','now.html'),('关于','About','about.html')]),
  ('创作','Create',[('播客','Podcast','podcast.html'),('书与写作','Writing','writing.html'),('书：大不了就出个 Bug','The book','book.html')]),
 ]
 def site_footer(prefix):
@@ -93,6 +94,15 @@ def apply_navigation(soup, depth=0):
   (ico.insert_after(svg_icon) if ico else soup.head.append(svg_icon))
  svg_icon['href']=prefix+'assets/brand/bug.svg'
  main=soup.select_one('[data-main]')
+ # Create covers two pages; a switch at the top of each moves between them (same look as Build's).
+ for sw in main.select('[data-section-switch]'):sw.decompose()
+ if route in CREATE_PAGES and depth==0:
+  sw=soup.new_tag('nav');sw['class']=['work-switch'];sw['data-section-switch']='';sw['aria-label']='Create sections'
+  for key,zh,en,file in SECTIONS['create']:
+   b=soup.new_tag('a',href=file)
+   if key==route:b['aria-current']='page'
+   b.append(label(zh,en));sw.append(b)
+  main.find('div').insert(0,sw)
  old=main.select_one('[data-site-footer]') or next((f for f in main.find_all('footer') if '©' in f.get_text()),None)
  if old:old.replace_with(site_footer(prefix))
 def update_all():
