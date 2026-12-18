@@ -35,6 +35,13 @@ def page(path,depth,route,zh,en,body,desc):
   s.body.append(BeautifulSoup('<script>(function(){var b=document.querySelector("[data-read-progress]");if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.transform="scaleX("+(m>0?Math.min(1,h.scrollTop/m):0)+")"}addEventListener("scroll",u,{passive:true});u()})();</script>','html.parser'))
  apply_navigation(s,depth)
  out=ROOT/path;out.parent.mkdir(exist_ok=True);out.write_text(str(s))
+def link(h,p):return h if h.startswith('http') else p+h
+def ext(h):return ' target="_blank" rel="noopener"' if h.startswith('http') else ''
+def related(n,p):
+ """'Keep following this story': links into Life, the book and the products it led to."""
+ if not n.get('related'):return ''
+ return ('<aside class="fn-related"><p class="fn-related-label">'+bi('顺着这个故事往下走','Keep following this story')+'</p><ul>'+
+  ''.join('<li><a href="'+link(r['href'],p)+'">'+bi(r['zh'],r['en'])+' <span aria-hidden="true">→</span></a></li>' for r in n['related'])+'</ul></aside>')
 def card(n,prefix=''):
  mz,me=months(n['date'])
  return ('<a class="fn-card" href="'+prefix+'field-notes/'+n['id']+'-'+n['slug']+'.html"><img src="'+prefix+n['cover']+'" width="160" height="160" alt="" loading="lazy"/>'
@@ -52,15 +59,15 @@ def build():
    '<figure class="fn-cover"><img src="'+p+n['cover']+'" width="1000" height="1000" alt=""/></figure><ol class="fn-parts">')
   for key,en,zh in PARTS:
    body+='<li class="fn-part fn-part--'+key+'"><h2><span class="fn-part-label">'+en+'</span>'+bi(zh,'')+'</h2><p>'+bi(n[key]['zh'],n[key]['en'])+'</p></li>'
-  body+=('</ol><p class="fn-source">'+bi('完整故事在','The full story is in ')+'<a href="'+p+n['source']['href']+'">'+bi(n['source']['zh'],n['source']['en'])+' ↗</a></p>'
+  body+=('</ol><p class="fn-source">'+bi('完整故事在','The full story is in ')+'<a href="'+link(n['source']['href'],p)+'"'+ext(n['source']['href'])+'>'+bi(n['source']['zh'],n['source']['en'])+' ↗</a></p>'+related(n,p)+
    '<p class="fn-strip">BUILD · BREAK · LEARN · REPEAT</p><nav class="fn-pager" aria-label="Field notes">')
   if i>0:body+='<a href="'+notes[i-1]['id']+'-'+notes[i-1]['slug']+'.html">← '+notes[i-1]['id']+'</a>'
   else:body+='<span></span>'
   if i<len(notes)-1:body+='<a href="'+notes[i+1]['id']+'-'+notes[i+1]['slug']+'.html">'+notes[i+1]['id']+' →</a>'
   body+='</nav></article>'
   page('field-notes/'+n['id']+'-'+n['slug']+'.html',1,'field-note','Field Note '+n['id'],'Field Note '+n['id'],body,n['dek']['en'])
- idx=('<section class="fn-index"><p class="wc-kicker">Field notes · Bug diary</p><h1>'+bi('想做什么，出了什么 Bug，学到了什么。','What I wanted. What broke. What I learned.')+'</h1>'
-  '<p class="wc-hero-lede">'+bi('生活、代码和研究里的小实验，每篇都按同样的四段写：想法、尝试、Bug、发现。','Small experiments from life, code and research, each written in the same four parts: the idea, the experiment, the bug, the discovery.')+'</p>'
+ idx=('<section class="fn-index"><p class="wc-kicker">Field notes · My Bugs</p><h1>'+bi('我的翻车记录。','My bugs.')+'</h1><p class="fn-sub">'+bi('想做什么，出了什么 Bug，学到了什么。','What I wanted. What broke. What I learned.')+'</p>'
+  '<p class="wc-hero-lede">'+bi('不完美，但真实。生活、代码和研究里的小实验，每篇都按同样的四段写：想法、尝试、Bug、发现。','Imperfect, but real. Small experiments from life, code and research, each written in the same four parts: the idea, the experiment, the bug, the discovery.')+'</p>'
   '<ol class="fn-format">'+''.join('<li><b>'+en+'</b>'+bi(zh,'')+'</li>' for _,en,zh in PARTS)+'</ol>'
   '<div class="fn-list">'+''.join(card(n) for n in reversed(notes))+'</div></section>')
  sitemap(['field-notes.html']+['field-notes/'+n['id']+'-'+n['slug']+'.html' for n in notes])

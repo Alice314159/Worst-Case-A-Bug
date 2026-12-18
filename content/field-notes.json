@@ -6,13 +6,62 @@
     "date": "2026-06-30",
     "minutes": 4,
     "cover": "assets/podcast/episodes/e08-placement.webp",
-    "source": {"href": "podcast.html", "zh": "播客 E08：四六级都过了，ESL 却从 Level 1 开始", "en": "Podcast E08: Passed every exam, placed into ESL Level 1"},
-    "title": {"zh": "四六级都过了，ESL 却从 Level 1 开始。", "en": "I passed every English exam. ESL put me in Level 1."},
-    "dek": {"zh": "原来我不会的，不是英语，而是用英语生活。", "en": "It turned out I didn't lack English. I lacked living in English."},
-    "idea": {"zh": "来到美国，参加社区免费 ESL 的分级考试。四六级都过了，心里想的是：分个中高级，应该没问题。", "en": "In the US, I took the free community ESL placement test. I had passed China's national English exams, so I expected an intermediate level at least."},
-    "experiment": {"zh": "照着国内备考的习惯去考：认真读题、仔细作答，像过去每一次英语考试那样。", "en": "I approached it the way I had approached every English exam at home: read carefully, answer carefully."},
-    "bug": {"zh": "成绩单上写着 Level 1。第一反应不是失望，而是怀疑系统是不是拿错了账号。", "en": "The result said Level 1. My first reaction wasn't disappointment. I assumed the system had pulled up the wrong account."},
-    "discovery": {"zh": "问题不是英语水平，而是我一直把英语当成一门考试，而不是一种交流。从「会考试」到「会交流」，才是真正要升级的地方。", "en": "The problem wasn't my level. I had always treated English as an exam, not as a way to talk to people. Going from passing tests to actually communicating was the real upgrade."}
+    "source": {
+      "href": "https://open.firstory.me/story/cmr0yo7ac011i01rp7e2mcuo1",
+      "zh": "播客 E08：四六级都过了，ESL 却从 Level 1 开始",
+      "en": "Podcast E08: Passed every exam, placed into ESL Level 1"
+    },
+    "title": {
+      "zh": "四六级都过了，ESL 却从 Level 1 开始。",
+      "en": "I passed every English exam. ESL put me in Level 1."
+    },
+    "dek": {
+      "zh": "原来我不会的，不是英语，而是用英语生活。",
+      "en": "It turned out I didn't lack English. I lacked living in English."
+    },
+    "idea": {
+      "zh": "来到美国，参加社区免费 ESL 的分级考试。四六级都过了，心里想的是：分个中高级，应该没问题。",
+      "en": "In the US, I took the free community ESL placement test. I had passed China's national English exams, so I expected an intermediate level at least."
+    },
+    "experiment": {
+      "zh": "照着国内备考的习惯去考：认真读题、仔细作答，像过去每一次英语考试那样。",
+      "en": "I approached it the way I had approached every English exam at home: read carefully, answer carefully."
+    },
+    "bug": {
+      "zh": "成绩单上写着 Level 1。第一反应不是失望，而是怀疑系统是不是拿错了账号。",
+      "en": "The result said Level 1. My first reaction wasn't disappointment. I assumed the system had pulled up the wrong account."
+    },
+    "discovery": {
+      "zh": "问题不是英语水平，而是我一直把英语当成一门考试，而不是一种交流。从「会考试」到「会交流」，才是真正要升级的地方。",
+      "en": "The problem wasn't my level. I had always treated English as an exam, not as a way to talk to people. Going from passing tests to actually communicating was the real upgrade."
+    },
+    "related": [
+      {
+        "href": "journal.html#pc-houston",
+        "zh": "Life：落地休斯顿那一天",
+        "en": "Life: the day I landed in Houston"
+      },
+      {
+        "href": "books/restart/chapter-01.html",
+        "zh": "书：连空气都是新的",
+        "en": "Book: even the air was new"
+      },
+      {
+        "href": "products/readshot.html",
+        "zh": "ReadShot：把读到的句子拍下来，读懂，再记住",
+        "en": "ReadShot: photograph a sentence, understand it, remember it"
+      },
+      {
+        "href": "products/strideread.html",
+        "zh": "StrideRead：把英文书读完的阅读器",
+        "en": "StrideRead: a reader for finishing English books"
+      },
+      {
+        "href": "products/lexigo.html",
+        "zh": "Lexigo：玩着背单词",
+        "en": "Lexigo: vocabulary you actually play"
+      }
+    ]
   },
   {
     "id": "002",
@@ -21,12 +70,110 @@
     "date": "2026-07-16",
     "minutes": 5,
     "cover": "assets/podcast/episodes/e13-driving-test.webp",
-    "source": {"href": "podcast.html", "zh": "播客 E13：路考三次才过", "en": "Podcast E13: Three tries at the road test"},
-    "title": {"zh": "路考三次才过：一个刹车灯，一个 Stop Sign。", "en": "Three tries at the road test: one brake light, one stop sign."},
-    "dek": {"zh": "被同一个系统连续格式化三次，才拿到那张卡。", "en": "Formatted three times by the same system before I got the card."},
-    "idea": {"zh": "在德州拿驾照。开着自家的二手车，去 DPS 考路考，提前几周才抢到预约名额。", "en": "Get a Texas driver's license: take the road test at the DPS in our own used car, with an appointment booked weeks ahead."},
-    "experiment": {"zh": "第一次，车没出大门；第二次，上路了；第三次，把每个防御动作都做到夸张。", "en": "Attempt one never left the gate. Attempt two made it onto the road. Attempt three exaggerated every defensive move."},
-    "bug": {"zh": "第一次：一个「插拔一下就好了」的松动刹车灯，预约直接作废。第二次：Stop Sign 没有完全停死，看盲区时摆头幅度太小，当场挂掉。", "en": "First: a loose brake light, the kind you fix by unplugging and replugging it, voided the appointment. Second: not a full stop at a stop sign and head checks too small, failed on the spot."},
-    "discovery": {"zh": "第三次把防御动作做到像颈椎病发作，终于通过。拿到驾照那一刻才明白，这不只是一张卡，而是生活半径的一次全面解锁。", "en": "On the third try I turned my head like I had a stiff neck, and passed. Holding the license, I realised it wasn't just a card: it unlocked the radius of my whole life here."}
+    "source": {
+      "href": "https://open.firstory.me/story/cmro1p44n0xv001wl8l8ihea8",
+      "zh": "播客 E13：路考三次才过",
+      "en": "Podcast E13: Three tries at the road test"
+    },
+    "title": {
+      "zh": "路考三次才过：一个刹车灯，一个 Stop Sign。",
+      "en": "Three tries at the road test: one brake light, one stop sign."
+    },
+    "dek": {
+      "zh": "被同一个系统连续格式化三次，才拿到那张卡。",
+      "en": "Formatted three times by the same system before I got the card."
+    },
+    "idea": {
+      "zh": "在德州拿驾照。开着自家的二手车，去 DPS 考路考，提前几周才抢到预约名额。",
+      "en": "Get a Texas driver's license: take the road test at the DPS in our own used car, with an appointment booked weeks ahead."
+    },
+    "experiment": {
+      "zh": "第一次，车没出大门；第二次，上路了；第三次，把每个防御动作都做到夸张。",
+      "en": "Attempt one never left the gate. Attempt two made it onto the road. Attempt three exaggerated every defensive move."
+    },
+    "bug": {
+      "zh": "第一次：一个「插拔一下就好了」的松动刹车灯，预约直接作废。第二次：Stop Sign 没有完全停死，看盲区时摆头幅度太小，当场挂掉。",
+      "en": "First: a loose brake light, the kind you fix by unplugging and replugging it, voided the appointment. Second: not a full stop at a stop sign and head checks too small, failed on the spot."
+    },
+    "discovery": {
+      "zh": "第三次把防御动作做到像颈椎病发作，终于通过。拿到驾照那一刻才明白，这不只是一张卡，而是生活半径的一次全面解锁。",
+      "en": "On the third try I turned my head like I had a stiff neck, and passed. Holding the license, I realised it wasn't just a card: it unlocked the radius of my whole life here."
+    },
+    "related": [
+      {
+        "href": "books/restart/chapter-05.html",
+        "zh": "书：三次路考",
+        "en": "Book: three road tests"
+      },
+      {
+        "href": "books/restart/chapter-06.html",
+        "zh": "书：十三年的老凯美瑞",
+        "en": "Book: a thirteen-year-old Camry"
+      },
+      {
+        "href": "journal.html#map",
+        "zh": "Life：有了驾照之后去过的地方",
+        "en": "Life: where the license took us"
+      }
+    ]
+  },
+  {
+    "id": "003",
+    "slug": "big-bend-mattress",
+    "section": "LIFE",
+    "date": "2026-08-14",
+    "minutes": 3,
+    "cover": "assets/podcast/episodes/e21-big-bend.webp",
+    "source": {
+      "href": "https://open.firstory.me/story/cmstiqy560ewk01uh19vvd400",
+      "zh": "播客 E21：床垫漏气的夜里，我在 Big Bend 看见了满天银河",
+      "en": "Podcast E21: The night the mattress leaked, I saw the Milky Way at Big Bend"
+    },
+    "title": {
+      "zh": "床垫漏气的夜里，我看见了满天银河。",
+      "en": "The night the mattress leaked, I saw the Milky Way."
+    },
+    "dek": {
+      "zh": "难受和美好，可以同时发生。",
+      "en": "Something can be miserable and beautiful at the same time."
+    },
+    "idea": {
+      "zh": "开车去 Big Bend，在德州西南的荒野里穷游露营。",
+      "en": "Drive out to Big Bend and camp on a budget in the far southwest of Texas."
+    },
+    "experiment": {
+      "zh": "带着充气床垫睡帐篷。那里没有电，也没有信号，平时靠屏幕填满的空隙，就那样留在那里。",
+      "en": "Sleep in a tent on an air mattress. No power, no signal; the gaps a screen usually fills just stayed empty."
+    },
+    "bug": {
+      "zh": "半夜，充气床垫漏了气。睡觉这件小事，突然也需要处理。",
+      "en": "Around midnight the air mattress went flat. Even sleeping became a problem to solve."
+    },
+    "discovery": {
+      "zh": "抬头的时候，看见了满天银河。它没有替我修好床垫，可那些不舒服，忽然不再占满整个夜晚。后来在山顶看日落时，还远远看见了一只山狮。",
+      "en": "I looked up and saw the Milky Way. It didn't fix the mattress, but the discomfort no longer filled the night. Later, watching the sunset from a ridge, we saw a mountain lion in the distance."
+    },
+    "related": [
+      {
+        "href": "journal.html#pc-bigbend",
+        "zh": "Life：Big Bend 明信片",
+        "en": "Life: the Big Bend postcard"
+      },
+      {
+        "href": "books/restart/chapter-15.html",
+        "zh": "书：Big Bend 这一章",
+        "en": "Book: the Big Bend chapter"
+      },
+      {
+        "href": "journal.html#hike-big-bend",
+        "zh": "徒步资料：Lost Mine Trail",
+        "en": "Trail notes: Lost Mine Trail"
+      },
+      {
+        "href": "products/campground.html",
+        "zh": "工具：露营地空位提醒",
+        "en": "Tool: campsite availability alerts"
+      }
+    ]
   }
 ]
