@@ -566,3 +566,7 @@ html[data-lang="zh"] .life-hero h1 { line-height: 1.2 !important; letter-spacing
 .wc-egg img { flex: none; max-width: none; }
 .site-footer .wc-egg-bubble { background: var(--paper); color: var(--ink); }
 .site-footer .wc-egg-bubble::after { border-top-color: var(--paper); }
+@media (min-width: 901px) {
+  .life-hero h1 { padding-right: clamp(0px, 18vw, 240px); }
+  .wc-pose:has(img[src*="abu-thinking"]) { width: 140px; top: 12px; }
+}

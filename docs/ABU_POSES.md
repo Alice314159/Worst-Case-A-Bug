@@ -1,5 +1,10 @@
 # Abu pose images
 
+**Status 2026-12-18:** all five poses plus `abu-smile.webp` (Now page) are in place,
+cropped from the author's expression set (coding = window desk, reading = library,
+exploring = coast hike, thinking = valley rest, bug = debugging with AI, smile = summit
+portrait). The notes below are kept for future poses.
+
 Make these in the same style as `assets/brand/abu/abu-portrait.webp` and the
 Yosemite banner, then drop them into `assets/brand/abu/` with these exact names
 and run `python3 scripts/site_navigation.py`. Each page shows its pose only when
