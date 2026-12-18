@@ -1,10 +1,11 @@
-"""Shared five-entry navigation (Work, Books & writing, Podcast, Life, About), with Work section links and a follow block."""
+"""Shared header (worstCaseAbug wordmark, Home / Life / Build / Think / Create / About, language toggle),
+site footer, brand fonts and the brand.css link, applied to every page."""
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
-SECTIONS={'work':[('products','产品与工具','Products & tools','products.html'),('quant','量化研究','Quant research','quant.html')]}
+SECTIONS={'create':[('podcast','播客','Podcast','podcast.html'),('writing','书与写作','Books & writing','writing.html')]}
 SECTION_OF={}
-MAIN=[('work','作品','Work','products.html'),('writing','书与写作','Books & writing','writing.html'),('podcast','播客','Podcast','podcast.html'),('journal','生活','Life','journal.html'),('about','关于','About','about.html')]
+MAIN=[('home','首页','Home','index.html'),('life','生活','Life','journal.html'),('build','作品','Build','products.html'),('think','研究','Think','quant.html'),('create','创作','Create','podcast.html'),('about','关于','About','about.html')]
 ICONS={'rss':'<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none"/>',
  'mail':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/>',
  'code':'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>'}
@@ -14,18 +15,34 @@ FOLLOW=[('rss','订阅播客','Podcast RSS','https://feed.firstory.me/rss/user/c
 def label(zh,en):return BeautifulSoup('<span data-l="zh">'+zh+'</span><span data-l="en">'+en+'</span>','html.parser')
 def icon(name):return BeautifulSoup('<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>','html.parser')
 # Cache-busting query strings; bump one when its file changes.
-VERSIONS={'style':'20261102-preview','nav':'20261102-sidebar','site':'20261102-placeholders'}
-GROUPS={'home':'home','work':'work','products':'work','quant':'work','stories':'writing','podcast':'podcast','books':'writing','writing':'writing','poems':'writing','journal':'journal','about':'about'}
+VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v1'}
+# Brand fonts, all SIL OFL 1.1. Noto Serif SC stays for books, poems and podcast scripts.
+FONTS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap'
+CREATE_PAGES=('podcast','writing')
+GROUPS={'home':'home','work':'build','products':'build','quant':'think','stories':'create','podcast':'create','books':'create','writing':'create','poems':'create','journal':'life','about':'about','now':'about'}
+WORDMARK='<span class="site-wordmark">worstCase<b>Abug</b><i>.</i></span>'
 def brand(soup,prefix):
- """Logo, site name and language toggle at the top of the sidebar."""
+ """Bug mark, worstCaseAbug wordmark and language toggle at the start of the header."""
  return BeautifulSoup(
   '<div class="site-brand-bar">'
-  f'<a class="site-brand" href="{prefix}index.html">'
-  f'<img alt="" class="site-brand-mark" decoding="async" height="40" src="{prefix}assets/podcast/podcast-cover-192.webp" width="40"/>'
-  '<span class="site-brand-name"><span data-l="zh">大不了<br/>就出个 Bug</span><span data-l="en">Worst Case,<br/>a Bug</span></span>'
+  f'<a aria-label="worstCaseAbug home" class="site-brand" href="{prefix}index.html">'
+  f'<img alt="" class="site-brand-mark" decoding="async" height="34" src="{prefix}assets/brand/bug.svg" width="34"/>'
+  +WORDMARK+
   '</a>'
   '<button aria-label="Switch to Chinese" class="site-lang-toggle" data-lang-toggle="" type="button">中文</button>'
   '</div>','html.parser')
+FOOTER_LINKS=[
+ ('探索','Explore',[('生活','Life','journal.html'),('作品','Build','products.html'),('量化研究','Think','quant.html'),('现在','Now','now.html'),('关于','About','about.html')]),
+ ('创作','Create',[('播客','Podcast','podcast.html'),('书与写作','Writing','writing.html'),('书：大不了就出个 Bug','The book','book.html')]),
+]
+def site_footer(prefix):
+ """Shared dark footer; replaces each page's own footer line."""
+ cols=''
+ for zh,en,links in FOOTER_LINKS:
+  cols+='<div><h2>'+str(label(zh,en))+'</h2><ul>'+''.join(f'<li><a href="{prefix}{href}">'+str(label(lz,le))+'</a></li>' for lz,le,href in links)+'</ul></div>'
+ follow=''.join(f'<li><a href="{href}"'+(' rel="noopener"' if href.startswith('http') else '')+'>'+str(label(zh,en))+'</a></li>' for _,zh,en,href in FOLLOW)
+ cols+='<div><h2>'+str(label('关注与联系','Follow'))+'</h2><ul>'+follow+'</ul></div>'
+ return BeautifulSoup('<footer class="site-footer" data-site-footer=""><div class="site-footer-top"><div class="site-footer-brand">'+WORDMARK+'<p>'+str(label('一个程序员的个人实验室：真实生活、技术创造和持续探索。大不了就出个 Bug。','A personal lab for real life, things I build and ongoing experiments. Worst case, a bug.'))+'</p></div>'+cols+'</div><div class="site-footer-bottom"><span>'+str(label('© 2026 worstCaseAbug · 托管于 GitHub Pages','© 2026 worstCaseAbug · Hosted on GitHub Pages'))+'</span><span>Still curious. Still experimenting.</span></div></footer>','html.parser')
 def apply_navigation(soup, depth=0):
  sidebar=soup.select_one('[data-sidebar]')
  if not sidebar:return
@@ -44,7 +61,7 @@ def apply_navigation(soup, depth=0):
  if nav.has_attr('style'):del nav['style']
  for key,zh,en,file in MAIN:
   a=soup.new_tag('a',href=prefix+file);a['data-nav']=key
-  if group==key:a['aria-current']='page' if route==key and depth==0 else 'true'
+  if group==key:a['aria-current']='page' if depth==0 and file==('index.html' if route=='home' else route+'.html') else 'true'
   a.append(label(zh,en));nav.append(a)
   if key not in SECTIONS:continue
   sub=soup.new_tag('div');sub['class']=['site-sub-nav']
@@ -62,11 +79,32 @@ def apply_navigation(soup, depth=0):
   if href.startswith('http'):a['rel']='noopener'
   a.append(icon(name));a.append(label(zh,en));foot.append(a)
  sidebar.append(foot)
- for css in soup.select('link[href*="css/nav.css"]'):css.decompose()
+ for css in soup.select('link[href*="css/nav.css"],link[href*="css/brand.css"]'):css.decompose()
  main_css=soup.select_one('link[href*="css/style.css"]')
- if main_css:main_css.insert_after(soup.new_tag('link',href=prefix+'css/nav.css?v='+VERSIONS['nav'],rel='stylesheet'))
+ if main_css:
+  brand_css=soup.new_tag('link',href=prefix+'css/brand.css?v='+VERSIONS['brand'],rel='stylesheet')
+  main_css.insert_after(brand_css)
+  main_css.insert_after(soup.new_tag('link',href=prefix+'css/nav.css?v='+VERSIONS['nav'],rel='stylesheet'))
  for style in soup.select('link[href*="css/style.css"]'):style['href']=prefix+'css/style.css?v='+VERSIONS['style']
  for js in soup.select('script[src*="js/site.js"]'):js['src']=prefix+'js/site.js?v='+VERSIONS['site']
+ for font in soup.select('link[href*="fonts.googleapis.com/css2"]'):font['href']=FONTS
+ svg_icon=soup.select_one('link[rel="icon"][type="image/svg+xml"]')
+ if not svg_icon:
+  svg_icon=soup.new_tag('link',rel='icon',type='image/svg+xml');ico=soup.select_one('link[rel="icon"]')
+  (ico.insert_after(svg_icon) if ico else soup.head.append(svg_icon))
+ svg_icon['href']=prefix+'assets/brand/bug.svg'
+ main=soup.select_one('[data-main]')
+ # Create covers two pages; a switch at the top of each moves between them (same look as Build's).
+ for sw in main.select('[data-section-switch]'):sw.decompose()
+ if route in CREATE_PAGES and depth==0:
+  sw=soup.new_tag('nav');sw['class']=['work-switch'];sw['data-section-switch']='';sw['aria-label']='Create sections'
+  for key,zh,en,file in SECTIONS['create']:
+   b=soup.new_tag('a',href=file)
+   if key==route:b['aria-current']='page'
+   b.append(label(zh,en));sw.append(b)
+  main.find('div').insert(0,sw)
+ old=main.select_one('[data-site-footer]') or next((f for f in main.find_all('footer') if '©' in f.get_text()),None)
+ if old:old.replace_with(site_footer(prefix))
 def update_all():
  for p in ROOT.rglob('*.html'):
   if any(part in ['.git','node_modules','admin'] for part in p.relative_to(ROOT).parts):continue

@@ -4,9 +4,11 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex" name="robots"/>
-<title>Page not found · Worst Case, a Bug</title>
+<title>Page not found · worstCaseAbug</title>
 <!-- GitHub Pages serves this file for missing paths at any depth, so every link is absolute. -->
 <link href="/Worst-Case-A-Bug/favicon.ico" rel="icon" sizes="any"/>
+<link href="/Worst-Case-A-Bug/assets/brand/bug.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <script>
 (function () {
   var base = '/Worst-Case-A-Bug/';
@@ -21,38 +23,58 @@
     if (l === 'zh' || l === 'en') {
       document.documentElement.setAttribute('data-lang', l);
       document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
-      if (l === 'zh') document.title = '页面不存在 · 大不了就出个 Bug';
+      if (l === 'zh') document.title = '页面出了个 Bug · worstCaseAbug';
     }
   } catch (e) { /* Optional preference. */ }
 })();
 </script>
 <style>
-:root { color-scheme:light; }
+:root { color-scheme:light; --paper:#F5F0E6; --card:#FBF8F2; --line:#DED5C3; --ink:#303B34; --ink-2:#6A6962; --bug:#E97845; --bug-ink:#B24E22; --blue:#A9C4DD; }
 * { box-sizing:border-box; }
-body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 20px; background:#f8f7f3; color:#171c26; font-family:"Archivo","Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; padding:32px 20px; background:var(--paper); color:var(--ink); font-family:"Inter","Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
 html[data-lang="en"] [data-l="zh"], html[data-lang="zh"] [data-l="en"] { display:none; }
-main { max-width:520px; }
-.code { font-size:13px; font-weight:700; letter-spacing:.08em; color:#3f5a37; margin:0 0 14px; }
-h1 { font-size:clamp(28px,5vw,40px); line-height:1.25; font-weight:500; margin:0 0 14px; }
-p { font-size:16px; line-height:1.7; color:rgba(23,28,38,.68); margin:0 0 26px; }
+main { width:min(880px,100%); display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:48px; align-items:center; }
+.code { font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.12em; color:var(--bug-ink); margin:0 0 18px; }
+.code::before { content:""; display:inline-block; width:22px; height:2px; margin-right:10px; vertical-align:middle; background:var(--bug); }
+h1 { font-family:"Space Grotesk","Noto Sans SC",sans-serif; font-size:clamp(36px,6vw,60px); line-height:1.02; letter-spacing:-.04em; font-weight:600; margin:0 0 18px; }
+html[data-lang="zh"] h1 { letter-spacing:0; line-height:1.25; }
+p { font-size:17px; line-height:1.7; color:var(--ink-2); margin:0 0 30px; max-width:36ch; }
 nav { display:flex; flex-wrap:wrap; gap:10px; }
-a { display:inline-flex; padding:9px 14px; border:1px solid rgba(23,28,38,.16); border-radius:8px; background:#fff; color:#2f3d2c; font-size:14px; font-weight:600; text-decoration:none; }
-a:first-child { background:#26392c; border-color:#26392c; color:#fff; }
-a:hover { border-color:#3f5a37; }
-a:focus-visible { outline:2px solid #3f5a37; outline-offset:2px; }
+a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); font-size:14px; font-weight:500; text-decoration:none; transition:border-color .18s ease, transform .18s ease; }
+a:first-child { background:var(--ink); border-color:var(--ink); color:var(--paper); font-family:"Space Grotesk",sans-serif; font-weight:600; }
+a:hover { border-color:var(--ink); transform:translateY(-2px); }
+a:focus-visible { outline:2px solid var(--bug-ink); outline-offset:3px; }
+.art { position:relative; aspect-ratio:1; border-radius:50%; background:#DCE7F1; }
+.art svg { position:absolute; inset:0; width:100%; height:100%; }
+.lens { animation:search 3.2s ease-in-out infinite; transform-origin:150px 150px; }
+@keyframes search { 0%,100% { transform:translate(-14px,6px) rotate(-6deg); } 50% { transform:translate(16px,-8px) rotate(6deg); } }
+@media (prefers-reduced-motion:reduce) { .lens { animation:none; } }
+@media (max-width:700px) { main { grid-template-columns:1fr; gap:24px; } .art { width:200px; order:-1; } }
 </style>
 </head>
 <body>
 <main>
-<p class="code">404</p>
-<h1><span data-l="zh">这个页面不存在。</span><span data-l="en">This page doesn’t exist.</span></h1>
-<p><span data-l="zh">链接可能已经更改，或者地址输入有误。可以从下面这些地方继续浏览。</span><span data-l="en">The link may have changed, or the address may be mistyped. You can continue from one of these pages.</span></p>
+<div>
+<p class="code">ERROR 404</p>
+<h1><span data-l="zh">糟糕，有个地方跑偏了。</span><span data-l="en">Oops. Something went sideways.</span></h1>
+<p><span data-l="zh">这个页面好像出了个 Bug。阿布已经拿着放大镜在找了。</span><span data-l="en">Looks like this page has a bug. Abu is already looking into it.</span></p>
 <nav>
-<a href="/Worst-Case-A-Bug/"><span data-l="zh">回到首页</span><span data-l="en">Home</span></a>
-<a href="/Worst-Case-A-Bug/products.html"><span data-l="zh">产品</span><span data-l="en">Products</span></a>
+<a href="/Worst-Case-A-Bug/"><span data-l="zh">回到首页</span><span data-l="en">Back to home</span></a>
+<a href="/Worst-Case-A-Bug/journal.html"><span data-l="zh">生活</span><span data-l="en">Life</span></a>
+<a href="/Worst-Case-A-Bug/products.html"><span data-l="zh">作品</span><span data-l="en">Build</span></a>
 <a href="/Worst-Case-A-Bug/podcast.html"><span data-l="zh">播客</span><span data-l="en">Podcast</span></a>
-<a href="/Worst-Case-A-Bug/writing.html"><span data-l="zh">书与写作</span><span data-l="en">Writing</span></a>
 </nav>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 300 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(118 132) scale(1.1)" stroke="#303B34" stroke-width="2.6">
+<path d="M27 15c-2-5-5-7-8-7M37 15c2-5 5-7 8-7M19 30l-8-4M18 39H9M20 47l-7 6M45 30l8-4M46 39h9M44 47l7 6"/>
+<circle cx="32" cy="19" r="6.5" fill="#303B34"/><ellipse cx="32" cy="39" rx="14" ry="16" fill="#E97845"/><path d="M32 24v31"/>
+<circle cx="25.5" cy="35" r="2.4" fill="#303B34" stroke="none"/><circle cx="38.5" cy="44" r="2.4" fill="#303B34" stroke="none"/>
+</g>
+<g class="lens"><circle cx="150" cy="150" r="58" stroke="#303B34" stroke-width="7" fill="rgba(251,248,242,.25)"/><path d="M192 192l46 46" stroke="#303B34" stroke-width="12"/><path d="M118 124a40 40 0 0 1 22-18" stroke="#FBF8F2" stroke-width="5"/></g>
+</svg>
+</div>
 </main>
 </body>
 </html>
