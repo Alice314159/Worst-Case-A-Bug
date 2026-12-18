@@ -65,10 +65,11 @@ def build_now():
  NOW=[('LEARNING','学英语和表达','English & communication','ESL 课堂之后，继续练听和说；把读到的句子拍下来复习。','After ESL class, still practising listening and speaking, and reviewing sentences I photograph.',[('products/readshot.html','ReadShot'),('products/sona.html','Sona')]),
   ('BUILDING','AI 驱动的小应用','Small AI-powered apps','ReadShot 在 Android 测试；StrideRead 和 MedTime 在开发中。','ReadShot is in Android beta; StrideRead and MedTime are being built.',[('products/strideread.html','StrideRead'),('products/medtime.html','MedTime')]),
   ('EXPLORING','加州的户外','California’s outdoors','红杉林、国家公园，还有路上的小发现。','Redwood forests, national parks and small finds along the way.',[('journal.html#trails','Trail notes'),('podcast/redwoods.html','Under the Redwoods')]),
+  ('READING','正在读的书','On my reading pile','《Finding Your Element》《无国界病人》《投资最重要的事》《我看见的世界》《科学之路》。','Finding Your Element, 无国界病人, The Most Important Thing, The Worlds I See, 科学之路.',[]),
   ('THINKING','量化策略','Quantitative strategies','ETF 轮动、市场状态识别，以及模型什么时候会失效。','ETF rotation, regime detection, and when models stop working.',[('quant/etf-rotation.html','ETF Rotation'),('quant/market-regimes.html','Market Regimes')])]
  body='<section class="wc-nowpage"><p class="wc-kicker">Now · '+bi('更新于 2026 年 12 月','Updated Dec 2026')+'</p><h1>'+bi('最近，我在……','Currently, I’m…')+'</h1><p class="wc-hero-lede">'+bi('一个还在进行的实验的实时快照。不用等正式文章，这里会随时更新。','A living snapshot of an ongoing experiment, updated whenever something changes, no formal post needed.')+'</p><div class="wc-now-list">'
  for k,hz,he,pz,pe,links in NOW:
-  body+='<article><p class="wc-now-key">'+k+'</p><h2>'+bi(hz,he)+'</h2><p>'+bi(pz,pe)+'</p><ul class="wc-tags">'+''.join('<li><a href="'+h+'">'+t+' ↗</a></li>' for h,t in links)+'</ul></article>'
+  body+='<article><p class="wc-now-key">'+k+'</p><h2>'+bi(hz,he)+'</h2><p>'+bi(pz,pe)+'</p>'+('<ul class="wc-tags">'+''.join('<li><a href="'+h+'">'+t+' ↗</a></li>' for h,t in links)+'</ul>' if links else '')+'</article>'
  body+='</div><p class="wc-now-foot"><span>'+bi('想法、反馈或者只是打个招呼：','Ideas, feedback, or just hello: ')+'<a href="mailto:hello.worstcaseabug@gmail.com">hello.worstcaseabug@gmail.com</a></span></p></section>'
  make('now.html','now','现在','Now',body)
 def build():
@@ -87,6 +88,7 @@ def build():
  # Right under the hero: what Abu is up to now (fuller list on now.html).
  recent=[('BUILDING','正在开发','Building',bi('ReadShot，Android 测试版','ReadShot, Android beta'),'products/readshot.html'),
   ('RESEARCHING','正在研究','Researching',bi('市场状态识别','Market regime detection'),'quant/market-regimes.html'),
+  ('READING','正在阅读','Reading',bi('《Finding Your Element》《无国界病人》《投资最重要的事》《我看见的世界》《科学之路》','Finding Your Element, 无国界病人, The Most Important Thing, The Worlds I See, 科学之路'),''),
   ('RECORDING','正在制作','Recording',bi('下一期播客','The next podcast episode'),'podcast.html'),
   ('LEARNING','正在练习','Practising',bi('用英语生活，而不只是考试','Living in English, not just testing in it'),'field-notes/001-esl-level-1.html'),
   ('NEXT STOP','下一站','Next stop',bi('还没想好','Not decided yet'),'journal.html#map'),
