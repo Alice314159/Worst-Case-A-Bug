@@ -15,11 +15,11 @@ FOLLOW=[('rss','订阅播客','Podcast RSS','https://feed.firstory.me/rss/user/c
 def label(zh,en):return BeautifulSoup('<span data-l="zh">'+zh+'</span><span data-l="en">'+en+'</span>','html.parser')
 def icon(name):return BeautifulSoup('<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>','html.parser')
 # Cache-busting query strings; bump one when its file changes.
-VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v3'}
+VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v4'}
 # Brand fonts, all SIL OFL 1.1. Noto Serif SC stays for books, poems and podcast scripts.
 FONTS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap'
 # Abu pose per section page. Shown only once the file exists in assets/brand/abu/ (see docs/ABU_POSES.md).
-POSES={'products':('abu-coding.webp','Abu coding at a laptop','阿布在电脑前写代码'),'journal':('abu-exploring.webp','Abu on a trail with a backpack','阿布背着包走在山路上'),'writing':('abu-reading.webp','Abu reading a book','阿布在读书'),'quant':('abu-thinking.webp','Abu thinking over a chart','阿布对着图表思考')}
+POSES={'products':('abu-coding.webp','Abu coding by the window','阿布在窗边写代码'),'journal':('abu-exploring.webp','Abu hiking the coast trail','阿布在海岸徒步'),'writing':('abu-reading.webp','Abu reading in the library','阿布在图书馆读书'),'quant':('abu-thinking.webp','Abu gazing into the distance, thinking','阿布望着远方思考'),'now':('abu-smile.webp','Abu smiling','阿布在微笑')}
 CREATE_PAGES=('podcast','writing','field-notes')
 GROUPS={'home':'home','work':'build','products':'build','quant':'think','stories':'create','podcast':'create','books':'create','writing':'create','poems':'create','journal':'life','about':'about','now':'about','field-notes':'create','field-note':'create'}
 WORDMARK='<span class="site-wordmark">worstCase<b>Abug</b><i>.</i></span>'
