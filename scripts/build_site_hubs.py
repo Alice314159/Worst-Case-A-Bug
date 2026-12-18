@@ -107,8 +107,8 @@ def build():
   ('products/vocut.html','assets/icons/icon-vocut.svg','voCut','SPEECH · TRANSCRIPTION','从录音、降噪到转写和剪辑，处理播客音频。','Podcast audio from recording and denoising through transcription and editing.'),
   ('podcast.html','assets/podcast/episodes/thumbs/e00-first-microphone.webp','Episode art','IMAGE MODELS','每期播客的封面图都用图像模型生成，提示词和图放在一起。','Every episode cover is made with an image model; the prompt is kept beside the image.')]
  h.append('<section id="ai-lab"><div class="wc-section-head"><div><p class="wc-kicker">04 · AI Playground</p><h2>'+bi('好奇心，遇上技术。','Curiosity meets technology.')+'</h2></div><p>'+bi('模型、提示词、语音和视频的实验。每次实验都按同一个格式记下来。','Experiments with models, prompts, voice and video, each written up in the same format.')+'</p></div><div class="wc-lab">'
-  '<article class="wc-note"><span class="wc-note-id">FIELD NOTE / FORMAT</span><h3>'+bi('想做什么 → 发生了什么 → 学到了什么','What I wanted → What happened → What I learned')+'</h3><ol class="wc-loop">'+
-  ''.join('<li><b>'+t+'</b><span>'+bi(z,e)+'</span></li>' for t,z,e in fields)+'</ol><p class="wc-note-foot">BUILD · BREAK · LEARN · REPEAT</p></article>'
+  '<article class="wc-note"><span class="wc-note-id">FIELD NOTES / FORMAT</span><h3>'+bi('想做什么 → 发生了什么 → 学到了什么','What I wanted → What happened → What I learned')+'</h3><ol class="wc-loop">'+
+  ''.join('<li><b>'+t+'</b><span>'+bi(z,e)+'</span></li>' for t,z,e in fields)+'</ol><p class="wc-note-foot">BUILD · BREAK · LEARN · REPEAT</p><p><a class="wc-more" href="field-notes.html">'+bi('读 Field Notes','Read the field notes')+'</a></p></article>'
   '<ul class="wc-lab-list">'+''.join('<li><a href="'+href+'"><img src="'+img+'" width="48" height="48" alt="" loading="lazy"/><div><span class="wc-chip">'+chip+'</span><h3>'+name+'</h3><p>'+bi(z,e)+'</p></div><span aria-hidden="true">↗</span></a></li>' for href,img,name,chip,z,e in lab)+'</ul></div></section>')
  # 05 Quant
  quant=[('quant/etf-rotation.html','ETF Rotation','比较多种动量定义，用参数搜索和滚动验证研究 ETF 轮动。','Momentum definitions compared with parameter search and walk-forward validation.','Momentum · Walk-forward'),
