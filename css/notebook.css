@@ -1,0 +1,97 @@
+/* worstCaseAbug notebook layer (2026-12): a travel journal crossed with a lab notebook.
+   Loaded after brand.css. Everything here is CSS or self-drawn inline SVG; no external assets.
+   Each nav section gets its own ink: Life sage, Build indigo, Think deep sea, Create warm orange, About tan. */
+
+:root { --sec: var(--bug); --sec-ink: var(--bug-ink); --sec-tint: var(--bug-tint); --sec-name: "worstCaseAbug"; --radius-card: 8px; --radius-sm: 6px;
+  --nb-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cpath d='M2 9c14-6 24-6 34 0s22 6 34 0 22-6 34 0 22 6 34 0 14-4 20-2' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E"); --nb-mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40'%3E%3Cpath d='M0 38 L60 30 L95 12 L120 22 L150 6 L190 28 L230 20 L262 30 L300 14 L330 24 L352 18 L390 32 L440 26 L470 10 L500 22 L540 30 L600 38' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E"); }
+html[data-nav-section="life"]   { --sec: #6E8B62; --sec-ink: #4F6A45; --sec-tint: #E1EADB; --sec-name: "LIFE · FIELD JOURNAL"; }
+html[data-nav-section="build"]  { --sec: #4B5FA6; --sec-ink: #3A4C8C; --sec-tint: #E0E4F3; --sec-name: "BUILD · WORKBENCH"; }
+html[data-nav-section="think"]  { --sec: #2F6A8A; --sec-ink: #22506B; --sec-tint: #DCE8EF; --sec-name: "THINK · LAB NOTEBOOK"; }
+html[data-nav-section="create"] { --sec: #E97845; --sec-ink: #B24E22; --sec-tint: #F8DCCB; --sec-name: "CREATE · STUDIO"; }
+html[data-nav-section="about"]  { --sec: #A98256; --sec-ink: #7E5D36; --sec-tint: #EFE3D1; --sec-name: "ABOUT · ID CARD"; }
+html[data-nav-section="home"]   { --sec-name: "worstCaseAbug · NOTEBOOK"; }
+
+/* Paper: faint dot grid, a little grain, and a wash of the section's colour at the top. */
+body {
+  background-color: var(--paper) !important;
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--sec-tint) 70%, transparent) 0, transparent 520px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .19 0 0 0 0 .23 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(48, 59, 52, .11) 1px, transparent 1.3px) !important;
+  background-size: 100% 100%, 160px 160px, 24px 24px !important;
+  background-attachment: scroll, scroll, scroll;
+}
+::selection { background: var(--sec-tint); color: var(--ink); }
+
+/* The notebook spine: the section's name runs down the right margin on wide screens. */
+@media (min-width: 1360px) {
+  body::after { content: var(--sec-name); position: fixed; right: 14px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+    font-family: var(--font-code); font-size: 11px; letter-spacing: .32em; color: var(--sec-ink); opacity: .55; pointer-events: none; z-index: 5; }
+  body::before { content: ""; position: fixed; top: 0; bottom: 0; right: 40px; width: 0; border-right: 1px dashed color-mix(in srgb, var(--sec) 35%, transparent); pointer-events: none; z-index: 5; }
+}
+
+/* Index tabs: the current section is a tab in its own colour. */
+.site-main-nav [data-nav] { border-radius: 8px 8px 0 0 !important; }
+.site-main-nav [data-nav]::after { display: none; }
+.site-main-nav [data-nav="life"]   { --tab: #6E8B62; --tab-tint: #E1EADB; }
+.site-main-nav [data-nav="build"]  { --tab: #4B5FA6; --tab-tint: #E0E4F3; }
+.site-main-nav [data-nav="think"]  { --tab: #2F6A8A; --tab-tint: #DCE8EF; }
+.site-main-nav [data-nav="create"] { --tab: #E97845; --tab-tint: #F8DCCB; }
+.site-main-nav [data-nav="about"]  { --tab: #A98256; --tab-tint: #EFE3D1; }
+.site-main-nav [data-nav="home"]   { --tab: #303B34; --tab-tint: #EDE6D8; }
+.site-main-nav [data-nav]:hover { background: var(--tab-tint) !important; box-shadow: inset 0 -3px 0 var(--tab); }
+.site-main-nav [data-nav][aria-current] { background: var(--tab-tint) !important; box-shadow: inset 0 3px 0 var(--tab); }
+@media (min-width: 981px) { .site-main-nav [data-nav] { margin-bottom: -15px; padding-bottom: 20px !important; } }
+[data-sidebar].site-sidebar { border-bottom: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent) !important; }
+
+/* Headings: kicker and rules in the section's ink, a hand-drawn squiggle under every page title. */
+.wc-kicker, .eyebrow.page-eyebrow { color: var(--sec-ink) !important; }
+.wc-kicker::before { background: var(--sec) !important; }
+[data-main] h1::after { content: ""; display: block; width: clamp(96px, 14vw, 150px); height: 14px; margin-top: 12px;
+  background: var(--sec); -webkit-mask: var(--nb-squiggle) left center / contain no-repeat; mask: var(--nb-squiggle) left center / contain no-repeat; }
+.wc-hero--banner h1::after { background: var(--bug); }
+.fn-head h1::after, .wc-nowpage h1::after { margin-left: 0; }
+[data-main] a:not([class]) { text-decoration-color: color-mix(in srgb, var(--sec) 70%, transparent); }
+
+/* Home: each block wears the colour of the section it points to. */
+#life { --sec: #6E8B62; --sec-ink: #4F6A45; --sec-tint: #E1EADB; }
+#build { --sec: #4B5FA6; --sec-ink: #3A4C8C; --sec-tint: #E0E4F3; }
+#think { --sec: #2F6A8A; --sec-ink: #22506B; --sec-tint: #DCE8EF; }
+#ai-lab { --sec: #6D5BA8; --sec-ink: #54458A; --sec-tint: #E6E1F3; }
+.wc-section-head h2 { position: relative; }
+
+/* Date stamps: dates look rubber-stamped in the margin. */
+.cl-ver time, .life-entry > time, .life-pc-meta, .fn-id, .wc-timeline time {
+  display: inline-block; padding: 2px 7px; border: 1.5px solid color-mix(in srgb, var(--sec-ink) 75%, transparent); border-radius: 3px;
+  color: var(--sec-ink) !important; transform: rotate(-2deg); font-family: var(--font-code); letter-spacing: .08em; background: color-mix(in srgb, var(--paper) 70%, transparent); }
+.life-pc-meta { font-size: 11px !important; }
+
+/* Washi tape on photos and pinned cards. */
+.life-postcard::before, .fn-cover::before, .about-art--abu::before, .wc-photo--b::before, .hiking-card figure::before, .think-reading::before {
+  content: ""; position: absolute; z-index: 4; top: -12px; left: 50%; width: 110px; height: 26px; margin-left: -55px;
+  background: color-mix(in srgb, var(--sec) 38%, rgba(255,255,255,.35)); clip-path: polygon(3% 0,97% 4%,100% 22%,97% 45%,100% 70%,96% 100%,4% 96%,0 75%,3% 50%,0 25%); transform: rotate(-3deg);
+  box-shadow: 0 1px 0 rgba(0,0,0,.04); pointer-events: none; }
+.fn-cover, .hiking-card figure, .think-reading { position: relative; }
+.wc-photo--b { overflow: visible !important; }
+.wc-photo--b img { border-radius: var(--radius-card); }
+.about-art--abu::before { left: 22%; transform: rotate(-8deg); }
+
+/* Fewer identical rounded cards: postcards and notes are paper, not app tiles. */
+.life-postcard { border-radius: 2px; }
+.life-postcard:nth-of-type(odd) { transform: rotate(-.4deg); }
+.life-entry-card { border-radius: 3px !important; }
+.wc-project { border-radius: 4px !important; }
+.wc-project--lead { border-top: 3px solid var(--sec) !important; }
+.life-map-figure { border-radius: 4px !important; }
+
+/* Hand-drawn ridge line above the footer, then a torn paper edge. */
+.site-footer { position: relative; border-radius: 0 !important; margin-top: calc(var(--section-gap) + 40px) !important; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -15px; height: 16px; background: var(--ink); clip-path: polygon(0% 100%,0.0% 29%,1.0% 49%,1.9% 42%,3.2% 13%,4.7% 12%,6.1% 14%,7.1% 35%,9.0% 17%,10.1% 48%,12.3% 45%,13.6% 69%,14.5% 62%,15.7% 19%,16.7% 29%,18.6% 21%,20.2% 48%,21.5% 43%,22.4% 14%,23.5% 51%,24.9% 29%,26.5% 37%,27.7% 58%,29.5% 25%,31.1% 42%,33.2% 54%,34.4% 69%,35.3% 35%,37.2% 19%,38.7% 12%,40.4% 56%,42.0% 63%,43.2% 52%,44.9% 45%,46.3% 60%,48.4% 38%,50.2% 14%,52.0% 49%,54.1% 59%,55.3% 33%,57.1% 11%,58.5% 20%,59.5% 14%,61.4% 18%,62.5% 33%,64.5% 15%,66.0% 43%,68.0% 59%,70.0% 27%,71.4% 32%,73.4% 67%,74.4% 21%,75.6% 24%,77.0% 45%,78.2% 10%,79.6% 32%,81.2% 67%,83.0% 41%,84.6% 51%,85.5% 64%,87.4% 62%,89.3% 34%,90.7% 16%,92.3% 14%,93.2% 23%,94.3% 30%,95.1% 10%,96.2% 16%,97.5% 12%,99.5% 47%,100% 40%,100% 100%); }
+.site-footer::after { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); top: -62px; height: 40px; background: color-mix(in srgb, var(--sec) 75%, transparent);
+  -webkit-mask: var(--nb-mountains) center / 100% 100% no-repeat; mask: var(--nb-mountains) center / 100% 100% no-repeat; opacity: .7; pointer-events: none; }
+
+@media (max-width: 760px) {
+  body { background-size: 100% 100%, 160px 160px, 20px 20px !important; }
+  .life-postcard:nth-of-type(odd) { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .life-postcard:nth-of-type(odd) { transform: none; } }
+[data-main] .eyebrow { color: var(--sec-ink) !important; }

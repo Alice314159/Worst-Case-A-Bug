@@ -49,3 +49,4 @@ Georgia、宋体等只是 `font-family` 里的系统后备字体，由读者设�
 同名 `.webp` 是 `.png` 的压缩缩小版（2026-10-31 生成，用于加快加载），授权与原图相同。
 | `js/life.js`, `scripts/build_changelog.py`, postcard and changelog layouts | Written for this site | Owned by the site author |
 | `assets/life/us-states.json` (Life map outlines) | Natural Earth 1:50m admin-1 states and admin-0 countries, simplified | Public domain (naturalearthdata.com) |
+| `css/notebook.css` textures, tape, squiggle, ridge line and torn edge | Drawn for this site as CSS and inline SVG | Owned by the site author |

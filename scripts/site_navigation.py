@@ -15,7 +15,7 @@ FOLLOW=[('rss','订阅播客','Podcast RSS','https://feed.firstory.me/rss/user/c
 def label(zh,en):return BeautifulSoup('<span data-l="zh">'+zh+'</span><span data-l="en">'+en+'</span>','html.parser')
 def icon(name):return BeautifulSoup('<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>','html.parser')
 # Cache-busting query strings; bump one when its file changes.
-VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v6'}
+VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v6','notebook':'20261219-v1'}
 # Brand fonts, all SIL OFL 1.1. Noto Serif SC stays for books, poems and podcast scripts.
 FONTS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap'
 # Abu pose per section page. Shown only once the file exists in assets/brand/abu/ (see docs/ABU_POSES.md).
@@ -81,11 +81,12 @@ def apply_navigation(soup, depth=0):
   if href.startswith('http'):a['rel']='noopener'
   a.append(icon(name));a.append(label(zh,en));foot.append(a)
  sidebar.append(foot)
- for css in soup.select('link[href*="css/nav.css"],link[href*="css/brand.css"]'):css.decompose()
+ for css in soup.select('link[href*="css/nav.css"],link[href*="css/brand.css"],link[href*="css/notebook.css"]'):css.decompose()
  main_css=soup.select_one('link[href*="css/style.css"]')
  if main_css:
   brand_css=soup.new_tag('link',href=prefix+'css/brand.css?v='+VERSIONS['brand'],rel='stylesheet')
   main_css.insert_after(brand_css)
+  brand_css.insert_after(soup.new_tag('link',href=prefix+'css/notebook.css?v='+VERSIONS['notebook'],rel='stylesheet'))
   main_css.insert_after(soup.new_tag('link',href=prefix+'css/nav.css?v='+VERSIONS['nav'],rel='stylesheet'))
  for style in soup.select('link[href*="css/style.css"]'):style['href']=prefix+'css/style.css?v='+VERSIONS['style']
  for js in soup.select('script[src*="js/site.js"]'):js['src']=prefix+'js/site.js?v='+VERSIONS['site']
