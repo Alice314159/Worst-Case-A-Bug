@@ -1,12 +1,12 @@
 """Build the top of journal.html (Life): exploration map and photo diary.
 
-The map is drawn from Natural Earth 1:110m admin-1 states (public domain),
+The map is drawn from Natural Earth 1:50m admin-1 states and countries (public domain),
 projected and simplified into inline SVG. Places and diary entries live below;
 edit them and run:
 
-    python3 scripts/build_life.py [path/to/ne_110m_admin_1_states_provinces.geojson]
+    python3 scripts/build_life.py [folder with ne_50m_admin_1_states_provinces.geojson and ne_50m_admin_0_countries.geojson]
 
-Without a path the cached outline in assets/life/southwest-states.json is used.
+Without a path the cached outline in assets/life/us-states.json is used.
 The trail details (#trails) and film (#film) sections are left as they are.
 """
 import json,math,sys
@@ -14,17 +14,15 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from site_navigation import apply_navigation
 ROOT=Path(__file__).resolve().parents[1]
-CACHE=ROOT/'assets/life/southwest-states.json'
-STATES=['California','Nevada','Oregon','Arizona','Utah','Idaho','New Mexico','Colorado','Texas','Oklahoma','Louisiana','Kansas','Arkansas','Wyoming','Nebraska','Washington','Montana']
+CACHE=ROOT/'assets/life/us-states.json'
 VISITED={'California','Arizona','Texas'}
-# lon/lat box and output size
-LON0,LON1,LAT0,LAT1=-125.5,-92.0,25.0,43.5
-W,H=960,560
-K=math.cos(math.radians(34))
+# Lower 48 in a simple equal-ratio projection (lon scaled by cos 38°).
+LON0,LON1,LAT0,LAT1=-125.5,-66.0,23.8,49.8
+K=math.cos(math.radians(38))
+W=960;H=round(W*(LAT1-LAT0)/((LON1-LON0)*K))
 def proj(lon,lat):
- x=(lon-LON0)*K;y=(LAT1-lat)
- sx=W/((LON1-LON0)*K);sy=H/(LAT1-LAT0);s=min(sx,sy)
- return round(x*s,1),round(y*s,1)
+ s=W/((LON1-LON0)*K)
+ return round((lon-LON0)*K*s,1),round((LAT1-lat)*s,1)
 # Places: (key, name, lat, lon, date label, label side)
 PLACES=[('houston','Houston, TX',29.76,-95.37,'2023','right'),
  ('bigbend','Big Bend',29.25,-103.25,'2024.05','left'),
@@ -33,29 +31,34 @@ PLACES=[('houston','Houston, TX',29.76,-95.37,'2023','right'),
  ('bigbasin','Big Basin Redwoods',37.17,-122.22,'','below')]
 ROUTE=['houston','bigbend','grandcanyon','yosemite']
 def bi(a,b):return '<span data-l="zh">'+a+'</span><span data-l="en">'+b+'</span>'
-def rnd(g):
- r=lambda c:[rnd_c(x) for x in c]
- def rnd_c(c):return [round(c[0],2),round(c[1],2)] if isinstance(c[0],(int,float)) else [rnd_c(x) for x in c]
- return {'type':g['type'],'coordinates':rnd_c(g['coordinates'])}
+def simplify(ring,tol=0.06):
+ out=[ring[0]]
+ for pt in ring[1:]:
+  if abs(pt[0]-out[-1][0])+abs(pt[1]-out[-1][1])>=tol:out.append(pt)
+ return [[round(x,2),round(y,2)] for x,y in out]
+def polys(geom):
+ ps=geom['coordinates'] if geom['type']=='MultiPolygon' else [geom['coordinates']]
+ return [simplify(p[0]) for p in ps if len(simplify(p[0]))>3]
 def load_states(src=None):
+ """src: folder holding ne_50m_admin_1_states_provinces.geojson and ne_50m_admin_0_countries.geojson."""
  if src:
-  data=json.loads(Path(src).read_text())
-  keep={f['properties']['name']:rnd(f['geometry']) for f in data['features'] if f['properties']['name'] in STATES}
+  src=Path(src)
+  st=json.loads((src/'ne_50m_admin_1_states_provinces.geojson').read_text())
+  keep={'states':{f['properties']['name']:polys(f['geometry']) for f in st['features'] if f['properties'].get('iso_a2')=='US' and f['properties']['name'] not in ('Alaska','Hawaii')}}
+  co=json.loads((src/'ne_50m_admin_0_countries.geojson').read_text())
+  keep['neighbours']={f['properties']['NAME']:[p for p in polys(f['geometry']) if any(LON0-8<x<LON1+8 and LAT0-8<y<LAT1+8 for x,y in p)] for f in co['features'] if f['properties']['ADM0_A3'] in ('CAN','MEX','CUB','BHS')}
   CACHE.parent.mkdir(parents=True,exist_ok=True);CACHE.write_text(json.dumps(keep,separators=(',',':')))
  return json.loads(CACHE.read_text())
-def path_of(geom):
- polys=geom['coordinates'] if geom['type']=='MultiPolygon' else [geom['coordinates']]
- d=''
- for poly in polys:
-  ring=poly[0];pts=[proj(lon,lat) for lon,lat in ring]
-  d+='M'+' L'.join(f'{x},{y}' for x,y in pts)+'Z'
- return d
-def map_svg(states):
- out=[f'<svg class="life-map-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="life-map-title life-map-desc"><title id="life-map-title">Exploration map</title><desc id="life-map-desc">Places visited in the US Southwest and California: Houston 2023, Big Bend 2024, Grand Canyon 2025, Yosemite 2026 and Big Basin Redwoods.</desc>']
+def path_of(rings):
+ return ''.join('M'+' L'.join(f'{x},{y}' for x,y in (proj(lon,lat) for lon,lat in ring))+'Z' for ring in rings)
+def map_svg(data):
+ states=data['states']
+ out=[f'<svg class="life-map-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="life-map-title life-map-desc"><title id="life-map-title">Exploration map</title><desc id="life-map-desc">Map of the contiguous United States. Places visited: Houston, Texas 2023; Big Bend, Texas 2024; Grand Canyon, Arizona 2025; Yosemite, California 2026; Big Basin Redwoods, California.</desc>']
  out.append('<defs><pattern id="life-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#A9C4DD" stroke-width="2"/></pattern></defs>')
  for name,geom in states.items():
   cls='life-state is-visited' if name in VISITED else 'life-state'
   out.append(f'<path class="{cls}" d="{path_of(geom)}"><title>{name}</title></path>')
+ out.insert(2,''.join(f'<path class="life-neighbour" d="{path_of(r)}"/>' for r in data['neighbours'].values()))
  pts={k:proj(lon,lat) for k,_,lat,lon,_,_ in PLACES}
  route=' '.join(f'{pts[k][0]},{pts[k][1]}' for k in ROUTE)
  # gentle curve through the route points

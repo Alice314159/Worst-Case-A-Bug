@@ -516,7 +516,7 @@ html[data-lang="zh"] .life-hero h1 { line-height: 1.2 !important; letter-spacing
 .life-map-figure { position: relative; margin: 14px 0 0; padding: clamp(12px, 2vw, 24px); border-radius: 28px; background: var(--paper-card); border: 1px solid var(--line); }
 .life-map-svg { display: block; width: 100%; height: auto; }
 .life-state { fill: #EFE8DA; stroke: #CFC4AE; stroke-width: 1; }
-.life-state.is-visited { fill: var(--abu-blue-tint); stroke: #8FB0CC; }
+.life-state.is-visited { fill: #C6D9EA; stroke: #7FA3C4; }
 .life-route { fill: none; stroke: var(--bug); stroke-width: 2.5; stroke-dasharray: 7 7; stroke-linecap: round; }
 .life-pin circle:first-child { fill: rgba(233, 120, 69, .18); stroke: var(--bug); stroke-width: 2; }
 .life-pin-dot { fill: var(--bug-ink); }
@@ -666,3 +666,11 @@ html[data-lang="zh"] .life-hero h1 { line-height: 1.2 !important; letter-spacing
 .life-pc-tab b { font-family: var(--font-body); font-size: 13px; color: var(--ink); margin-left: 2px; }
 .life-pc-tab.is-active { border-color: var(--bug); background: rgba(233,120,69,.1); }
 @media (max-width: 700px) { .life-pin-name, .life-pin-date { display: none; } .life-pin circle:first-child { r: 16; } }
+.life-neighbour { fill: #ECE6DA; stroke: #D9D0BF; stroke-width: .6; }
+.life-map-svg { background: #E4EDF3; border-radius: 12px; }
+.life-map-svg { background: #EEF3F6; }
+.think-reading { max-width: 1040px; margin: 56px auto 0; padding: 24px clamp(20px, 5vw, 72px); }
+.think-reading h2 { margin: 6px 0 14px; font-size: clamp(24px, 2.6vw, 32px); }
+.think-reading ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+.think-reading li { padding: 8px 14px; border: 1px solid var(--line); border-left: 3px solid var(--abu-blue, #A9C4DD); background: #FFFDF7; font-weight: 600; }
+.think-reading > p:last-child { color: var(--ink-2); }
