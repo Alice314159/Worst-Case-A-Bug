@@ -46,6 +46,7 @@ def latest_episode():
 # Abu, the site's character. Drop the approved artwork at this path (transparent PNG/WebP,
 # portrait) and re-run this script. Currently a hand-drawn SVG; until then the hero shows the podcast cover photo.
 ABU_ART='assets/brand/abu/abu-portrait.webp'
+ABU_AVATAR='assets/brand/abu/abu-avatar.webp'
 # Homepage banner: Abu above Yosemite (author-supplied watercolor).
 BANNER='assets/brand/abu/abu-yosemite-banner.webp'
 BANNER_SMALL='assets/brand/abu/abu-yosemite-banner-900.webp'
@@ -79,10 +80,20 @@ def build():
  h.append('<header class="wc-hero wc-hero--banner"><figure class="wc-banner"><img src="'+BANNER+'" srcset="'+BANNER_SMALL+' 900w, '+BANNER+' 1672w" sizes="(max-width: 1260px) 100vw, 1180px" width="1672" height="941" alt="'+alt_en+'" data-alt-en="'+alt_en+'" data-alt-zh="'+alt_zh+'" fetchpriority="high"/></figure>'
   '<div class="wc-hero-text"><div><p class="wc-kicker">'+bi('你好，我是阿布','Hello, I\'m Abu')+'</p>'
   '<h1>'+bi('生活<span class="wc-strike">没有</span>说明书。','Life doesn\'t come with a <span class="wc-strike">user manual.</span>')+'</h1></div>'
-  '<div><p class="wc-hero-lede">'+bi('所以我写代码、做研究、学英语、往山里走，偶尔也把东西弄坏。大不了就出个 Bug，生活还在继续。','So I build, explore, learn and occasionally break things. Worst case, it\'s a bug, and life keeps going.')+'</p>'
+  '<div><p class="wc-hero-lede">'+bi('一个程序员的人生实验室。写代码，学英语，做研究，去远方。认真折腾，允许出错。','A programmer\'s life lab: writing code, learning English, doing research, heading somewhere far. Tinker seriously; mistakes allowed.')+'</p>'
   '<div class="wc-hero-actions"><a class="wc-button" href="#story">'+bi('走进我的世界','Explore my world')+' <span aria-hidden="true">→</span></a><a class="wc-more" href="book.html">'+bi('读那本书','Read the book')+'</a></div>'
   '<p class="wc-hero-meta"><span>'+bi('现居加州某处','Based somewhere in California')+'</span><span>'+bi('来自中国','Originally from China')+'</span><span>'+bi('程序员 · 探索者','Engineer · explorer')+'</span></p></div></div></header>')
  h.append('<p class="wc-motto" aria-label="Topics"><span>LIFE</span><span>LANGUAGE</span><span>AI</span><span>QUANT</span><span>CREATION</span><span>EXPLORATION</span></p>')
+ # Right under the hero: what Abu is up to now (fuller list on now.html).
+ recent=[('BUILDING','正在开发','Building',bi('ReadShot，Android 测试版','ReadShot, Android beta'),'products/readshot.html'),
+  ('RESEARCHING','正在研究','Researching',bi('市场状态识别','Market regime detection'),'quant/market-regimes.html'),
+  ('RECORDING','正在制作','Recording',bi('下一期播客','The next podcast episode'),'podcast.html'),
+  ('LEARNING','正在练习','Practising',bi('用英语生活，而不只是考试','Living in English, not just testing in it'),'field-notes/001-esl-level-1.html'),
+  ('NEXT STOP','下一站','Next stop',bi('还没想好','Not decided yet'),'journal.html#map'),
+  ('OPEN BUG','尚未解决的 Bug','Open bug',bi('越来越多的兴趣，越来越少的时间','More and more interests, less and less time'),'')]
+ h.append('<section class="wc-recent" id="now"><div class="wc-recent-head"><img src="'+ABU_AVATAR+'" width="64" height="64" alt=""/><div><p class="wc-kicker">Now · '+bi('更新于 2026 年 12 月','Updated Dec 2026')+'</p><h2>'+bi('最近的阿布','Abu, lately')+'</h2></div><a class="wc-more" href="now.html">'+bi('更多近况','More on the Now page')+'</a></div><ul class="wc-recent-list">'+
+  ''.join('<li><span class="wc-recent-what">'+bi(z,e)+'</span>'+('<a href="'+href+'">'+val+'</a>' if href else '<span>'+val+'</span>')+'</li>' for k,z,e,val,href in recent)+'</ul>'
+  '<a class="wc-latest" href="podcast.html"><img src="'+escape(ep['art'])+'" width="72" height="72" alt="" loading="lazy"/><div><span class="eyebrow">'+bi('最新一期播客 · '+escape(ep['number']),'Latest episode · '+escape(ep['number']))+'</span><h3 lang="zh-CN">'+escape(ep['title'])+'</h3><p>'+bi(ep['zh_meta'],ep['en_meta'])+'</p></div><span aria-hidden="true">↗</span></a></section>')
  # 02 Story
  story=[('过去','BEFORE','软件工程师','Software engineer','在智能交通领域做了多年算法和工程。','Years of algorithms and engineering in intelligent transportation.',''),
   ('2023','2023','换一个国家','A new country','来到美国德州，语言、驾照、生活，全部从新手村开始。','Moved to Texas. Language, driving, daily life: all back to level one.',''),
@@ -122,20 +133,14 @@ def build():
   ''.join('<a href="'+href+'"><span class="wc-q-num">0'+str(i+1)+'</span><h3>'+name+'</h3><p>'+bi(z,e)+'</p><code>'+code+'</code></a>' for i,(href,name,z,e,code) in enumerate(quant))+
   '</div><p class="wc-quant-note">'+bi('研究记录，不构成投资建议。','Research notes, not investment advice.')+'</p></section>')
  # 06 Life
- notes=[('E08','ESL，从 Level 1 开始','ESL, from Level 1','四六级都过了，ESL 却从最低级开始。','Passed every English exam at home, then placed into Level 1.'),
-  ('E13','路考三次才过','Three tries at the road test','一个刹车灯，一个 Stop Sign。','One brake light, one stop sign.'),
-  ('E21','Big Bend 的银河','Big Bend under the Milky Way','床垫漏气的夜里，抬头满天星。','A leaking air mattress and a sky full of stars.')]
- h.append('<section id="life"><div class="wc-section-head"><div><p class="wc-kicker">06 · Life &amp; beyond</p><h2>'+bi('屏幕之外的世界。','The world beyond the screen.')+'</h2></div><p>'+bi('美国日常、ESL 课堂、文化差异、徒步和摄影。照片是我自己拍的。','Daily life in the US, ESL class, culture shock, trails and photos. The photos are my own.')+'</p><a class="wc-more" href="journal.html">'+bi('生活记录','Life journal')+'</a></div><div class="wc-life">'
+ notes=[('001','field-notes/001-esl-level-1.html','ESL，从 Level 1 开始','ESL, from Level 1','四六级都过了，ESL 却从最低级开始。','Passed every English exam at home, then placed into Level 1.'),
+  ('002','field-notes/002-road-test-three-tries.html','路考三次才过','Three tries at the road test','一个刹车灯，一个 Stop Sign。','One brake light, one stop sign.'),
+  ('003','field-notes/003-big-bend-mattress.html','Big Bend 的银河','Big Bend under the Milky Way','床垫漏气的夜里，抬头满天星。','A leaking air mattress and a sky full of stars.')]
+ h.append('<section id="life"><div class="wc-section-head"><div><p class="wc-kicker">06 · Life &amp; beyond</p><h2>'+bi('关掉电脑，去看看世界。','Close the laptop. Go see the world.')+'</h2></div><p>'+bi('走过的路、闹过的笑话，和那些计划之外的惊喜。这几张红杉照片是我自己拍的。','Roads I walked, times I got it wrong, and surprises nobody planned. These redwood photos are my own.')+'</p><a class="wc-more" href="journal.html">'+bi('生活记录','Life journal')+'</a></div><div class="wc-life">'
   '<figure class="wc-photo wc-photo--a"><img src="assets/podcast/redwoods/charred-canopy.webp" width="1201" height="1800" loading="lazy" alt="Looking up at dark redwood trunks with green growth" data-alt-zh="仰望红杉：深色树干与沿干生长的绿色枝叶" data-alt-en="Looking up at dark redwood trunks with green growth"/><figcaption>REDWOODS · CA</figcaption></figure>'
   '<figure class="wc-photo wc-photo--b"><img src="assets/podcast/redwoods/new-shoot.webp" width="1200" height="853" loading="lazy" alt="A green shoot against blackened bark" data-alt-zh="焦黑树皮上的一簇绿色新枝" data-alt-en="A green shoot against blackened bark"/><figcaption>'+bi('焦黑之后','After the fire')+'</figcaption>'+annot('烧过了，还在长','still growing','tl')+'</figure>'
   '<figure class="wc-photo wc-photo--c"><img src="assets/podcast/redwoods/hollow-trunk.webp" width="1201" height="1800" loading="lazy" alt="A hollow at the base of a large redwood trunk" data-alt-zh="红杉树干基部的空洞" data-alt-en="A hollow at the base of a large redwood trunk"/><figcaption>'+bi('空心','Hollow')+'</figcaption></figure>'
-  '<div class="wc-life-notes">'+''.join('<a href="podcast.html"><time>PODCAST · '+n+'</time><h3>'+bi(tz,te)+'</h3><p>'+bi(pz,pe)+'</p></a>' for n,tz,te,pz,pe in notes)+'</div></div></section>')
- # 07 Currently
- now=[('LEARNING','英语与表达','English & communication'),('BUILDING','AI 驱动的小应用','Small AI-powered apps'),('EXPLORING','加州的户外','California\'s outdoors'),('THINKING','量化策略','Quantitative strategies')]
- h.append('<section class="wc-now" id="now"><div class="wc-section-head"><div><p class="wc-kicker">07 · Currently</p><h2>'+bi('最近，我在……','Currently, I\'m…')+'</h2></div></div><dl class="wc-now-grid">'+
-  ''.join('<div><dt>'+k+'</dt><dd>'+bi(z,e)+'</dd></div>' for k,z,e in now)+'</dl>'
-  '<a class="wc-latest" href="podcast.html"><img src="'+escape(ep['art'])+'" width="72" height="72" alt="" loading="lazy"/><div><span class="eyebrow">'+bi('最新一期播客 · '+escape(ep['number']),'Latest episode · '+escape(ep['number']))+'</span><h3 lang="zh-CN">'+escape(ep['title'])+'</h3><p>'+bi(ep['zh_meta'],ep['en_meta'])+'</p></div><span aria-hidden="true">↗</span></a>'
-  '<p class="wc-now-foot"><span>'+bi('一个还在进行的实验的实时快照。','A living snapshot of an ongoing experiment.')+'</span><a class="wc-more" href="now.html">'+bi('更多近况','More on the Now page')+'</a></p></section>')
+  '<div class="wc-life-notes">'+''.join('<a href="'+href+'"><time>MY BUGS · '+n+'</time><h3>'+bi(tz,te)+'</h3><p>'+bi(pz,pe)+'</p></a>' for n,href,tz,te,pz,pe in notes)+'</div></div></section>')
  h.append('</div>')
  make('index.html','home','首页','Home',''.join(h))
  build_now()

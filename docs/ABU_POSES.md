@@ -1,9 +1,10 @@
 # Abu pose images
 
-**Status 2026-12-18:** all five poses plus `abu-smile.webp` (Now page) are in place,
-cropped from the author's expression set (coding = window desk, reading = library,
-exploring = coast hike, thinking = valley rest, bug = debugging with AI, smile = summit
-portrait). The notes below are kept for future poses.
+**Status 2026-12-18:** scenes come from the author's expression set, cropped left of the
+lettering into `scene-*.webp` and shown unframed with a soft fade (`.wc-pose`):
+coding → Build, reading → Books & writing, hiking → Life hero, debugging → Field Notes
+(My Bugs), smile → Now; `abu-bug.webp` (circle) → 404. Still missing: Think (late-night
+data research) and Podcast (recording with headphones).
 
 Make these in the same style as `assets/brand/abu/abu-portrait.webp` and the
 Yosemite banner, then drop them into `assets/brand/abu/` with these exact names
