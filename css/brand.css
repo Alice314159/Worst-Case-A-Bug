@@ -400,7 +400,9 @@ html[data-lang="zh"] .wc-nowpage h1 { line-height: 1.2 !important; letter-spacin
 @media (max-width: 760px) { .wc-now-list { grid-template-columns: 1fr; } }
 
 /* Abu on About */
-.about-art--abu img { aspect-ratio: 1; height: auto; object-fit: cover; border-radius: var(--radius-card) !important; }
+.about-art--abu { border-radius: calc(var(--radius-card) + 14px) !important; background: #FFFDF7 !important; border-color: var(--line) !important; overflow: hidden; }
+.about-art--abu img { display: block; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: var(--radius-card) !important; }
+.about-art--abu figcaption { color: var(--ink-2) !important; }
 
 /* Hero with Abu's watercolor banner */
 .wc-hero--banner { display: block; padding-top: 0; }
@@ -549,7 +551,7 @@ html[data-lang="zh"] .life-hero h1 { line-height: 1.2 !important; letter-spacing
 .wc-photo .wc-annot, .wc-project .wc-annot { z-index: 3; }
 .wc-project--lead { position: relative; }
 .about-art--abu { position: relative; }
-.about-art--abu .wc-annot--bl { bottom: 56px; left: -18px; }
+.about-art--abu .wc-annot--bl { bottom: 70px; left: 22px; }
 
 /* Bug easter egg (js/bug-egg.js) */
 .wc-egg { position: relative; display: inline-flex; vertical-align: middle; margin-left: .35em; padding: 4px; border: 0; background: none; cursor: pointer; line-height: 0; }
