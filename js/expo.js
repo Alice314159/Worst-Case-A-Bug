@@ -4,6 +4,19 @@
 (function () {
   var map = document.querySelector('[data-expo]');
   if (!map) return;
+  /* With WebGL the 3D hall (js/expo3d.js) takes over; it hands back with "expo3d-fail". */
+  var gl = false;
+  try { var c = document.createElement('canvas'); gl = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) {}
+  if (gl && !/[?&]flat\b/.test(location.search)) {
+    document.documentElement.classList.add('expo-3d-on');
+    var started = false, run = function () { if (started) return; started = true; document.documentElement.classList.remove('expo-3d-on'); init(); };
+    document.addEventListener('expo3d-fail', run);
+    /* If the 3D script never arrives (slow or blocked), show the 2.5D map. */
+    setTimeout(function () { var d = document.querySelector('[data-expo3d]'); if (d && d.hidden) run(); }, 8000);
+    return;
+  }
+  init();
+  function init() {
   var data = JSON.parse(map.getAttribute('data-lines'));
   var size = data._size;
   var abu = map.querySelector('[data-abu]');
@@ -93,4 +106,5 @@
   /* expo.html#hall-build opens a hall directly. */
   var m = /^#hall-(\w+)$/.exec(location.hash);
   if (m && data[m[1]]) open(m[1]);
+  }
 })();

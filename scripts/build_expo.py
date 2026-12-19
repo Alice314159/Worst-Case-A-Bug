@@ -273,6 +273,18 @@ def placards():
     return ''.join(out)
 
 
+def three_d():
+    """The 3D hall (js/expo3d.js). Hidden until WebGL starts; the SVG map above is the fallback."""
+    pins3 = ''.join(
+        f'<a class="expo-pin expo-pin3d" data-pin3d data-hall="{h["key"]}" href="{h["href"]}" style="--ink:{h["ink"]};--tint:{h["tint"]}">'
+        f'<span class="expo-pin-no">{h["no"]}</span><span class="expo-pin-name">{bi(h["zh"], h["en"])}</span>'
+        f'<span class="expo-pin-sub">{bi(h["sub_zh"], h["sub_en"])}</span></a>' for h in HALLS)
+    return ('<div class="expo-3d" data-expo3d hidden><div class="expo-3d-viewport" data-viewport></div>' + pins3 +
+            '<div class="expo-abu3d" aria-hidden="true"><span class="expo-bubble" data-bubble3d></span></div>'
+            '<p class="expo-3d-hint">' + bi('拖动旋转 · 滚轮或双指缩放 · 点展台', 'Drag to turn · scroll or pinch to zoom · tap a hall') + '</p>'
+            '<button class="expo-3d-reset" type="button" data-reset>' + bi('回到入口', 'Back to the entrance') + '</button></div>')
+
+
 def guide():
     rows = ''
     for h in HALLS:
@@ -306,6 +318,7 @@ def build():
         '<span class="expo-bubble" data-bubble>' + bi('欢迎光临！点一个展厅，我带你过去。', 'Welcome! Pick a hall and I\u2019ll walk you there.') + '</span>'
         '<img src="assets/brand/abu/abu-avatar.webp" width="96" height="96" alt=""/><i class="expo-abu-shadow"></i></div>'
         '</div>'
+        + three_d() +
         '<div class="expo-cards" data-cards aria-live="polite">' + placards() + '</div>'
         '</div>'
         '<section class="expo-guide" aria-labelledby="expo-guide-title"><p class="wc-kicker" id="expo-guide-title">' + bi('展厅导览', 'Floor guide') + '</p>'
@@ -315,8 +328,9 @@ def build():
     make('expo.html', 'expo', '展览馆', 'Expo', body)
     page = ROOT / 'expo.html'
     html = page.read_text()
-    css = '<link href="css/expo.css?v=20261219-p1" rel="stylesheet"/>'
-    js = '<script defer="" src="js/expo.js?v=20261219-p1"></script>'
+    css = '<link href="css/expo.css?v=20261219-p2" rel="stylesheet"/>'
+    js = ('<script defer="" src="js/expo.js?v=20261219-p2"></script>'
+          '<script type="module" src="js/expo3d.js?v=20261219-p3"></script>')
     if 'css/expo.css' not in html:
         html = html.replace('</head>', css + js + '</head>', 1)
     page.write_text(html)

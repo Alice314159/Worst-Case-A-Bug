@@ -50,3 +50,5 @@ Georgia、宋体等只是 `font-family` 里的系统后备字体，由读者设�
 | `js/life.js`, `scripts/build_changelog.py`, postcard and changelog layouts | Written for this site | Owned by the site author |
 | `assets/life/us-states.json` (Life map outlines) | Natural Earth 1:50m admin-1 states and admin-0 countries, simplified | Public domain (naturalearthdata.com) |
 | `css/notebook.css` textures, tape, squiggle, ridge line and torn edge | Drawn for this site as CSS and inline SVG | Owned by the site author |
+| `js/vendor/three-expo.js` (3D expo hall) | three.js r0.187.0 with OrbitControls, bundled subset (see `js/vendor/README.md`) | MIT License, © three.js authors |
+| `expo.html` hall models, floor/wall textures, `js/expo3d.js`, `js/expo.js`, `css/expo.css` | Built for this site from simple shapes and canvas-drawn textures; no downloaded models | Owned by the site author |

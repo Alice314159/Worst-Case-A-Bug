@@ -131,3 +131,31 @@ html[data-lang="zh"] .expo-bubble { font: 500 14px/1.45 "Noto Sans SC", sans-ser
   .expo-abu img, .expo-abu.is-walking img, .expo-card { animation: none; }
   .expo-hall > *, .expo-pin { transition: none; }
 }
+
+/* 3D hall (js/expo3d.js). The SVG map stays as the fallback. */
+.expo-3d-on .expo-map { display: none; }
+.expo-3d { position: relative; height: clamp(440px, 72vh, 760px); margin: 0 calc(-1 * clamp(10px, 3vw, 40px)); border-radius: 18px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 253, 248, .9), rgba(245, 240, 230, 0) 70%); }
+.expo-3d[hidden] { display: none; }
+.expo-3d-viewport { position: absolute; inset: 0; }
+.expo-3d-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+.expo-3d-canvas:active { cursor: grabbing; }
+.expo-3d .expo-pin { transform: translate(-50%, -100%); transition: box-shadow var(--t-fast, 180ms), background var(--t-fast, 180ms); }
+.expo-3d .expo-pin:is(:hover, :focus-visible, .is-active) { transform: translate(-50%, -100%); box-shadow: 4px 6px 0 var(--ink); }
+.expo-abu3d { position: absolute; z-index: 5; width: 0; height: 0; pointer-events: none; }
+.expo-abu3d .expo-bubble { left: 14px; bottom: 0; }
+.expo-3d.is-walking .expo-bubble { opacity: 0; }
+.expo-3d-hint { position: absolute; left: 16px; bottom: 12px; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(255, 253, 248, .85); font: 500 12px var(--font-code, monospace); color: #6A6962; pointer-events: none; }
+.expo-3d-reset { position: absolute; right: 16px; bottom: 12px; min-height: 40px; padding: 0 16px; border: 1.5px solid #303B34; border-radius: 999px; background: #FFFDF8; font: 600 13px "Space Grotesk", "Noto Sans SC", sans-serif; color: #303B34; cursor: pointer; }
+.expo-3d-reset:hover { box-shadow: 3px 3px 0 var(--bug, #E97845); }
+.expo-3d ~ .expo-cards { top: 12px; }
+.expo-3d ~ .expo-cards.is-left { left: 12px; }
+.expo-3d ~ .expo-cards:not(.is-left) { right: 12px; }
+@media (max-width: 1000px) { .expo-3d ~ .expo-cards, .expo-3d ~ .expo-cards.is-left { top: auto; left: auto; right: auto; } }
+@media (max-width: 640px) {
+  .expo-3d { height: 66vh; min-height: 420px; margin: 0 -14px; border-radius: 0; }
+  .expo-3d-hint { left: 10px; right: auto; bottom: 62px; font-size: 11px; }
+  .expo-3d-reset { right: 10px; bottom: 10px; }
+}
+.expo-3d-on .expo-cards:not(.has-card) { display: none; }
+.expo-3d .expo-bubble { max-width: 200px; }
