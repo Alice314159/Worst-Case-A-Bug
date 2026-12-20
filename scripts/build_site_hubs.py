@@ -89,7 +89,6 @@ def build():
  recent=[('BUILDING','正在开发','Building',bi('ReadShot，Android 测试版','ReadShot, Android beta'),'products/readshot.html'),
   ('RESEARCHING','正在研究','Researching',bi('市场状态识别','Market regime detection'),'quant/market-regimes.html'),
   ('READING','正在阅读','Reading',bi('《Finding Your Element》《无国界病人》《投资最重要的事》《我看见的世界》《科学之路》','Finding Your Element, 无国界病人, The Most Important Thing, The Worlds I See, 科学之路'),''),
-  ('RECORDING','正在制作','Recording',bi('下一期播客','The next podcast episode'),'podcast.html'),
   ('LEARNING','正在练习','Practising',bi('用英语生活，而不只是考试','Living in English, not just testing in it'),'field-notes/001-esl-level-1.html'),
   ('NEXT STOP','下一站','Next stop',bi('还没想好','Not decided yet'),'journal.html#map'),
   ('OPEN BUG','尚未解决的 Bug','Open bug',bi('越来越多的兴趣，越来越少的时间','More and more interests, less and less time'),'')]
@@ -139,9 +138,9 @@ def build():
   ('002','field-notes/002-road-test-three-tries.html','路考三次才过','Three tries at the road test','一个刹车灯，一个 Stop Sign。','One brake light, one stop sign.'),
   ('003','field-notes/003-big-bend-mattress.html','Big Bend 的银河','Big Bend under the Milky Way','床垫漏气的夜里，抬头满天星。','A leaking air mattress and a sky full of stars.')]
  h.append('<section id="life"><div class="wc-section-head"><div><p class="wc-kicker">06 · Life &amp; beyond</p><h2>'+bi('关掉电脑，去看看世界。','Close the laptop. Go see the world.')+'</h2></div><p>'+bi('走过的路、闹过的笑话，和那些计划之外的惊喜。这几张红杉照片是我自己拍的。','Roads I walked, times I got it wrong, and surprises nobody planned. These redwood photos are my own.')+'</p><a class="wc-more" href="journal.html">'+bi('生活记录','Life journal')+'</a></div><div class="wc-life">'
-  '<figure class="wc-photo wc-photo--a"><img src="assets/podcast/redwoods/charred-canopy.webp" width="1201" height="1800" loading="lazy" alt="Looking up at dark redwood trunks with green growth" data-alt-zh="仰望红杉：深色树干与沿干生长的绿色枝叶" data-alt-en="Looking up at dark redwood trunks with green growth"/><figcaption>REDWOODS · CA</figcaption></figure>'
+  '<figure class="wc-photo wc-photo--a"><img src="assets/podcast/redwoods/charred-canopy-800.webp" srcset="assets/podcast/redwoods/charred-canopy-800.webp 800w, assets/podcast/redwoods/charred-canopy.webp 1201w" sizes="(max-width: 600px) 100vw, 480px" width="1201" height="1800" loading="lazy" alt="Looking up at dark redwood trunks with green growth" data-alt-zh="仰望红杉：深色树干与沿干生长的绿色枝叶" data-alt-en="Looking up at dark redwood trunks with green growth"/><figcaption>REDWOODS · CA</figcaption></figure>'
   '<figure class="wc-photo wc-photo--b"><img src="assets/podcast/redwoods/new-shoot.webp" width="1200" height="853" loading="lazy" alt="A green shoot against blackened bark" data-alt-zh="焦黑树皮上的一簇绿色新枝" data-alt-en="A green shoot against blackened bark"/><figcaption>'+bi('焦黑之后','After the fire')+'</figcaption>'+annot('烧过了，还在长','still growing','tl')+'</figure>'
-  '<figure class="wc-photo wc-photo--c"><img src="assets/podcast/redwoods/hollow-trunk.webp" width="1201" height="1800" loading="lazy" alt="A hollow at the base of a large redwood trunk" data-alt-zh="红杉树干基部的空洞" data-alt-en="A hollow at the base of a large redwood trunk"/><figcaption>'+bi('空心','Hollow')+'</figcaption></figure>'
+  '<figure class="wc-photo wc-photo--c"><img src="assets/podcast/redwoods/hollow-trunk-800.webp" srcset="assets/podcast/redwoods/hollow-trunk-800.webp 800w, assets/podcast/redwoods/hollow-trunk.webp 1201w" sizes="(max-width: 600px) 100vw, 480px" width="1201" height="1800" loading="lazy" alt="A hollow at the base of a large redwood trunk" data-alt-zh="红杉树干基部的空洞" data-alt-en="A hollow at the base of a large redwood trunk"/><figcaption>'+bi('空心','Hollow')+'</figcaption></figure>'
   '<div class="wc-life-notes">'+''.join('<a href="'+href+'"><time>MY BUGS · '+n+'</time><h3>'+bi(tz,te)+'</h3><p>'+bi(pz,pe)+'</p></a>' for n,href,tz,te,pz,pe in notes)+'</div></div></section>')
  h.append('</div>')
  make('index.html','home','首页','Home',''.join(h))
