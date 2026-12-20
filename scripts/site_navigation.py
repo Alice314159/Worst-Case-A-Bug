@@ -15,9 +15,15 @@ FOLLOW=[('rss','订阅播客','Podcast RSS','https://feed.firstory.me/rss/user/c
 def label(zh,en):return BeautifulSoup('<span data-l="zh">'+zh+'</span><span data-l="en">'+en+'</span>','html.parser')
 def icon(name):return BeautifulSoup('<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>','html.parser')
 # Cache-busting query strings; bump one when its file changes.
-VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261218-v6','notebook':'20261219-v1'}
-# Brand fonts, all SIL OFL 1.1. Noto Serif SC stays for books, poems and podcast scripts.
-FONTS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap'
+VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261220-fonts','notebook':'20261219-v1'}
+# Brand fonts, all SIL OFL 1.1. Chinese sans-serif text uses the reader's system font
+# (PingFang, Hiragino, Microsoft YaHei; see css/brand.css), so no Chinese web font loads on
+# most pages. Noto Serif SC loads only on reading pages: books, writing, poems, podcast scripts
+# and ReadShot, which set Chinese headings in serif.
+FONTS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap'
+FONTS_READING=FONTS.replace('&display=swap','&family=Noto+Serif+SC:wght@400;500;600&display=swap')
+SERIF_ROUTES=('books','writing','poems')
+SERIF_CSS='link[href*="css/book.css"],link[href*="css/podcast-draft.css"],link[href*="css/readshot.css"]'
 # Abu pose per section page. Shown only once the file exists in assets/brand/abu/ (see docs/ABU_POSES.md).
 POSES={'products':('scene-coding.webp',720,770,'Watercolor: Abu coding by a sunny window','水彩：阿布在洒满阳光的窗边写代码'),'writing':('scene-reading.webp',720,753,'Watercolor: Abu reading in a library','水彩：阿布在图书馆读书'),'now':('scene-smile.webp',720,720,'Watercolor: Abu smiling, snowy mountains behind','水彩：阿布在微笑，背后是雪山'),'field-notes':('scene-debugging.webp',720,691,'Watercolor: Abu puzzling over a bug with an AI assistant','水彩：阿布和 AI 助手一起对着一个 Bug 发愣')}
 CREATE_PAGES=('podcast','writing','field-notes')
@@ -94,7 +100,8 @@ def apply_navigation(soup, depth=0):
  site_js=soup.select_one('script[src*="js/site.js"]')
  if site_js:
   egg=soup.new_tag('script',src=prefix+'js/bug-egg.js?v=20261218b');egg['defer']='';site_js.insert_after(egg)
- for font in soup.select('link[href*="fonts.googleapis.com/css2"]'):font['href']=FONTS
+ serif=route in SERIF_ROUTES or soup.select_one(SERIF_CSS) is not None
+ for font in soup.select('link[href*="fonts.googleapis.com/css2"]'):font['href']=FONTS_READING if serif else FONTS
  svg_icon=soup.select_one('link[rel="icon"][type="image/svg+xml"]')
  if not svg_icon:
   svg_icon=soup.new_tag('link',rel='icon',type='image/svg+xml');ico=soup.select_one('link[rel="icon"]')
