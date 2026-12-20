@@ -19,12 +19,12 @@
   --sage-ink: #5F7059;     /* sage for text, 4.7:1 on paper */
 
   /* Typography */
-  --font-heading: "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
-  --font-body: "Inter", "Noto Sans SC", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-display: var(--font-heading);
   --font-zh: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-zh-heading: "Space Grotesk", "Noto Sans SC", "PingFang SC", sans-serif;
+  --font-zh-heading: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-heading-weight: 600;
 
   /* Layout */

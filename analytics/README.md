@@ -55,7 +55,8 @@ in sessionStorage and hashed with a server salt and UTC date. The dashboard's
 estimate. Sessions across different days count separately.
 
 Only the page path, referrer hostname (or direct/internal), broad device/browser
-categories, event time and anonymous daily session hash are stored. URL queries,
+categories, event time, anonymous daily session hash and, online only, the
+country, region and city that Cloudflare reports for the request are stored. URL queries,
 fragments, full referrer URLs, raw IPs and raw user agents are not stored.
 Do Not Track and Global Privacy Control disable collection. Admin pages and
 obvious bot user agents are excluded. The collection API restricts browser origins
@@ -63,15 +64,16 @@ and caps individual daily sessions at 500 views; this is lightweight measurement
 not an abuse-proof public analytics platform.
 
 Records older than the 90-day cutoff are purged at startup, on collection, and
-hourly while the local service is running. Backups should follow the same policy.
+hourly while the local service is running, and daily at 03:00 UTC by the Cloudflare
+scheduled job. Backups should follow the same policy.
 
 ## Geography
 
 Local visits have country, region and city set to Unknown. The service does not
 call third-party IP lookup APIs and does not request browser geolocation.
-`core.mjs` supports trusted edge metadata for a later hosted adapter, but no cloud
-service or live geography provider is configured. Client-supplied location values
-are ignored. A production deployment and provider setup remain separate work.
+Online, the Cloudflare Worker records the country, region and city from
+Cloudflare's own request metadata (see `CLOUDFLARE.md`); the IP address itself is
+not stored. Client-supplied location values are ignored.
 
 ## Tests
 

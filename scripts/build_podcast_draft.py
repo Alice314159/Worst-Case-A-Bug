@@ -14,6 +14,10 @@ def render():
  soup.html['data-current-page']='podcast';soup.html['data-title-zh']='红杉树下 · 未录制文稿';soup.html['data-title-en']='Under the Redwoods · Unrecorded scripts'
  soup.html['data-draft-description-zh']=ZH['intro'];soup.html['data-draft-description-en']=EN['intro']
  soup.title.string='红杉树下 · 未录制文稿';soup.select_one('meta[name="description"]')['content']=ZH['intro']
+ # Social previews: writing.html is only a template, so its own Open Graph tags must not carry over.
+ for prop,value in [('og:title','红杉树下 · 未录制文稿'),('og:description',ZH['intro']),('og:url','https://alice314159.github.io/Worst-Case-A-Bug/podcast/redwoods.html')]:
+  tag=soup.select_one('meta[property="'+prop+'"]')
+  if tag:tag['content']=value
  for node in soup.select('[aria-current]'):del node['aria-current']
  active=soup.select_one('a[data-nav="podcast"]') or soup.select_one('a[data-nav="stories"]')
  if active:active['aria-current']='true'
@@ -32,7 +36,7 @@ def render():
   for photo in PHOTOS:
    if photo['file'].startswith('new-shoot'):continue
    if z['number'] not in photo['episodes']:continue
-   body+='<figure class="draft-episode-photo"><a href="../assets/podcast/redwoods/'+photo['file']+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="../assets/podcast/redwoods/'+photo['file']+'" alt="'+esc(photo['captionZh'])+'" data-alt-zh="'+esc(photo['captionZh'])+'" data-alt-en="'+esc(photo['captionEn'])+'" width="'+str(photo['width'])+'" height="'+str(photo['height'])+'"/></a><figcaption>'+bi(photo['captionZh'],photo['captionEn'])+' <span class="photo-credit">'+bi(photo.get('creditZh','作者提供 · 点击查看原图'),photo.get('creditEn','Author-supplied · Select to view the original'))+'</span></figcaption></figure>'
+   body+='<figure class="draft-episode-photo"><a href="../assets/podcast/redwoods/'+photo['file']+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="'+str(photo['width'])+'" height="'+str(photo['height'])+'" src="../assets/podcast/redwoods/'+photo['file']+'" alt="'+esc(photo['captionZh'])+'" data-alt-zh="'+esc(photo['captionZh'])+'" data-alt-en="'+esc(photo['captionEn'])+'" width="'+str(photo['width'])+'" height="'+str(photo['height'])+'"/></a><figcaption>'+bi(photo['captionZh'],photo['captionEn'])+' <span class="photo-credit">'+bi(photo.get('creditZh','作者提供 · 点击查看原图'),photo.get('creditEn','Author-supplied · Select to view the original'))+'</span></figcaption></figure>'
   for lang,data in [('zh',z),('en',e)]:body+='<div class="draft-script-body" data-l="'+lang+'" lang="'+('zh-CN' if lang=='zh' else 'en')+'">'+''.join('<p>'+esc(p)+'</p>' for p in data['paragraphs'])+'</div>'
   body+='<p class="draft-script-end">'+bi('中文版口播稿结束 · 尚未录制','End of English script · Not yet recorded')+'</p></div></details>'
  body+='</section></div>'
