@@ -674,3 +674,15 @@ html[data-lang="zh"] .life-hero h1 { line-height: 1.2 !important; letter-spacing
 .think-reading ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
 .think-reading li { padding: 8px 14px; border: 1px solid var(--line); border-left: 3px solid var(--abu-blue, #A9C4DD); background: #FFFDF7; font-weight: 600; }
 .think-reading > p:last-child { color: var(--ink-2); }
+
+/* Homepage, five sections (2026-12): one featured product and a row of doors to the rest. */
+.wc-build-grid--single .wc-project--lead { grid-column: 1 / -1; grid-row: auto; }
+.wc-doors { margin-top: 72px; }
+.wc-doors ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.wc-doors a { position: relative; display: block; height: 100%; padding: 18px 40px 18px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper-card); color: var(--ink); text-decoration: none; }
+.wc-doors a:hover, .wc-doors a:focus-visible { border-color: var(--bug); }
+.wc-doors h3 { margin: 0 0 6px; font-size: 18px; }
+.wc-doors p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.wc-doors a > span { position: absolute; top: 16px; right: 16px; color: var(--bug-ink); }
+@media (max-width: 900px) { .wc-doors ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .wc-doors ul { grid-template-columns: 1fr; } }

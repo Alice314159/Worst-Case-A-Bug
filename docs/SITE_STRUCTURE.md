@@ -1,6 +1,6 @@
 # 网站内容层级
 
-品牌标识（worstCaseAbug.）返回首页。首页由 scripts/build_site_hubs.py 生成，七个区块：Hero（阿布与品牌故事）、My Story 时间线、Build 作品、AI Playground、Quant Research（深色区块）、Life & Beyond（真实照片）、Currently 与最新一期播客。
+品牌标识（worstCaseAbug.）返回首页。首页由 scripts/build_site_hubs.py 生成，五个区块：Hero（阿布与品牌故事）、近况（三行，附最新一期播客）、My Story 时间线、一个主打作品（ReadShot）、「更多」入口（生活、Field Notes、研究、全部作品）。AI 实验、量化研究和照片墙在各自的页面里。
 
 顶部导航（6 个入口）：
 
