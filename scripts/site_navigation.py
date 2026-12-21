@@ -15,7 +15,7 @@ FOLLOW=[('rss','订阅播客','Podcast RSS','https://feed.firstory.me/rss/user/c
 def label(zh,en):return BeautifulSoup('<span data-l="zh">'+zh+'</span><span data-l="en">'+en+'</span>','html.parser')
 def icon(name):return BeautifulSoup('<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>','html.parser')
 # Cache-busting query strings; bump one when its file changes.
-VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261220-fonts','notebook':'20261219-v1'}
+VERSIONS={'style':'20261218-brand','nav':'20261218-brand','site':'20261102-placeholders','brand':'20261221-home5','notebook':'20261219-v1'}
 # Brand fonts, all SIL OFL 1.1. Chinese sans-serif text uses the reader's system font
 # (PingFang, Hiragino, Microsoft YaHei; see css/brand.css), so no Chinese web font loads on
 # most pages. Noto Serif SC loads only on reading pages: books, writing, poems, podcast scripts

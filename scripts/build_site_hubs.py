@@ -1,4 +1,4 @@
-"""Build the brand home page (hero, story, build, AI playground, quant, life, currently) and the redirect stubs for retired directory pages.
+"""Build the brand home page (hero, now, story, one featured product, links to the rest) and the redirect stubs for retired directory pages.
 
 Home shows one introduction, two featured works (one app, one book) and the latest
 published podcast episode, read from js/podcast-data.js. Re-run after
@@ -87,11 +87,8 @@ def build():
  h.append('<p class="wc-motto" aria-label="Topics"><span>LIFE</span><span>LANGUAGE</span><span>AI</span><span>QUANT</span><span>CREATION</span><span>EXPLORATION</span></p>')
  # Right under the hero: what Abu is up to now (fuller list on now.html).
  recent=[('BUILDING','正在开发','Building',bi('ReadShot，Android 测试版','ReadShot, Android beta'),'products/readshot.html'),
-  ('RESEARCHING','正在研究','Researching',bi('市场状态识别','Market regime detection'),'quant/market-regimes.html'),
-  ('READING','正在阅读','Reading',bi('《Finding Your Element》《无国界病人》《投资最重要的事》《我看见的世界》《科学之路》','Finding Your Element, 无国界病人, The Most Important Thing, The Worlds I See, 科学之路'),''),
   ('LEARNING','正在练习','Practising',bi('用英语生活，而不只是考试','Living in English, not just testing in it'),'field-notes/001-esl-level-1.html'),
-  ('NEXT STOP','下一站','Next stop',bi('还没想好','Not decided yet'),'journal.html#map'),
-  ('OPEN BUG','尚未解决的 Bug','Open bug',bi('越来越多的兴趣，越来越少的时间','More and more interests, less and less time'),'')]
+  ('NEXT STOP','下一站','Next stop',bi('还没想好','Not decided yet'),'journal.html#map')]
  h.append('<section class="wc-recent" id="now"><div class="wc-recent-head"><img src="'+ABU_AVATAR+'" width="64" height="64" alt=""/><div><p class="wc-kicker">Now · '+bi('更新于 2026 年 12 月','Updated Dec 2026')+'</p><h2>'+bi('最近的阿布','Abu, lately')+'</h2></div><a class="wc-more" href="now.html">'+bi('更多近况','More on the Now page')+'</a></div><ul class="wc-recent-list">'+
   ''.join('<li><span class="wc-recent-what">'+bi(z,e)+'</span>'+('<a href="'+href+'">'+val+'</a>' if href else '<span>'+val+'</span>')+'</li>' for k,z,e,val,href in recent)+'</ul>'
   '<a class="wc-latest" href="podcast.html"><img src="'+escape(ep['art'])+'" width="72" height="72" alt="" loading="lazy"/><div><span class="eyebrow">'+bi('最新一期播客 · '+escape(ep['number']),'Latest episode · '+escape(ep['number']))+'</span><h3 lang="zh-CN">'+escape(ep['title'])+'</h3><p>'+bi(ep['zh_meta'],ep['en_meta'])+'</p></div><span aria-hidden="true">↗</span></a></section>')
@@ -108,40 +105,16 @@ def build():
    '<div><span class="wc-status" data-status="'+status+'">'+bi(status_zh,status_en)+'</span></div><h3>'+name+'</h3><p>'+bi(zh,en)+'</p>'+extra+
    '<ul class="wc-tags">'+''.join('<li>'+t+'</li>' for t in tags)+'</ul></a>')
  loop='<ol class="wc-process"><li>'+bi('拍下来','Capture')+'</li><li>'+bi('读懂它','Understand')+'</li><li>'+bi('记住它','Remember')+'</li></ol>'
- h.append('<section id="build"><div class="wc-section-head"><div><p class="wc-kicker">03 · Build</p><h2>'+bi('我做的东西','Things I build')+'</h2></div><p>'+bi('从生活里的小麻烦出发的真实产品。每个都标明了现在走到哪一步。','Real products that started from small, everyday friction, each marked with where it stands today.')+'</p><a class="wc-more" href="products.html">'+bi('全部作品','All products')+'</a></div><div class="wc-build-grid">'+
+ h.append('<section id="build"><div class="wc-section-head"><div><p class="wc-kicker">03 · Build</p><h2>'+bi('我做的东西','Things I build')+'</h2></div><p>'+bi('从生活里的小麻烦出发的真实产品。每个都标明了现在走到哪一步。','Real products that started from small, everyday friction, each marked with where it stands today.')+'</p><a class="wc-more" href="products.html">'+bi('全部作品','All products')+'</a></div><div class="wc-build-grid wc-build-grid--single">'+
   project(' wc-project--lead','products/readshot.html','assets/icons/icon-readshot.webp','ReadShot','testing','测试中 · Android Beta','Testing · Android beta','把读到的英文拍下来，读懂、收藏，再慢慢复习。','Capture English worth keeping, understand it, save it and come back to it.',['Android','OCR','Language'],loop+annot('可以下载试用了','try the beta!','br'))+
-  project('','products/medtime.html','assets/icons/icon-medreminder.webp','MedTime','building','开发中','Building','给家人用的吃药提醒：吃什么、几点吃、还剩多少。','Medication reminders for family: which pills, when, and how many are left.',['Android','Reminders'])+
-  project('','products/photoflow.html','assets/icons/icon-photoflow.webp','PhotoFlow','released','源码已公开','Source released','macOS 上的本地选片工具，支持 RAW，原图不动。','Local photo culling for macOS, RAW included, originals untouched.',['macOS','RAW','Local-first'])+
-  project(' wc-project--wide','products/strideread.html','assets/icons/icon-strideread.webp' if (ROOT/'assets/icons/icon-strideread.webp').exists() else 'assets/icons/icon-lexigo.webp','StrideRead','building','开发中','Building','把英文书读完的阅读器：点词看语境释义，难句交给 AI 拆解，眼睛累了就换成听。','A reader for finishing English books: tap a word for its meaning in context, let AI unpack a hard sentence, switch to listening.',['Android','AI explanations','Read-along'])+
   '</div></section>')
- # 04 AI playground
- fields=[('The idea','我为什么想做这件事。','Why I wanted to try it.'),('The bug','哪里出了问题。','What went wrong along the way.'),('The experiment','我具体试了什么。','What I actually tried.'),('The discovery','最后学到了什么。','What I learned in the end.')]
- fields=[fields[0],fields[2],fields[1],fields[3]]
- lab=[('products/attentionstudio.html','assets/icons/icon-attentionstudio.svg','attentionStudio','AI VIDEO','把 AI 视频拆成一个个镜头来管理提示词和版本。','Manage AI video prompts shot by shot, with revisions side by side.'),
-  ('products/vocut.html','assets/icons/icon-vocut.svg','voCut','SPEECH · TRANSCRIPTION','从录音、降噪到转写和剪辑，处理播客音频。','Podcast audio from recording and denoising through transcription and editing.'),
-  ('podcast.html','assets/podcast/episodes/thumbs/e00-first-microphone.webp','Episode art','IMAGE MODELS','每期播客的封面图都用图像模型生成，提示词和图放在一起。','Every episode cover is made with an image model; the prompt is kept beside the image.')]
- h.append('<section id="ai-lab"><div class="wc-section-head"><div><p class="wc-kicker">04 · AI Playground</p><h2>'+bi('好奇心，遇上技术。','Curiosity meets technology.')+'</h2></div><p>'+bi('模型、提示词、语音和视频的实验。每次实验都按同一个格式记下来。','Experiments with models, prompts, voice and video, each written up in the same format.')+'</p></div><div class="wc-lab">'
-  '<article class="wc-note"><span class="wc-note-id">FIELD NOTES / FORMAT</span><h3>'+bi('想做什么 → 发生了什么 → 学到了什么','What I wanted → What happened → What I learned')+'</h3><ol class="wc-loop">'+
-  ''.join('<li><b>'+t+'</b><span>'+bi(z,e)+'</span></li>' for t,z,e in fields)+'</ol><p class="wc-note-foot">BUILD · BREAK · LEARN · REPEAT</p><p><a class="wc-more" href="field-notes.html">'+bi('读 Field Notes','Read the field notes')+'</a></p></article>'
-  '<ul class="wc-lab-list">'+''.join('<li><a href="'+href+'"><img src="'+img+'" width="48" height="48" alt="" loading="lazy"/><div><span class="wc-chip">'+chip+'</span><h3>'+name+'</h3><p>'+bi(z,e)+'</p></div><span aria-hidden="true">↗</span></a></li>' for href,img,name,chip,z,e in lab)+'</ul></div></section>')
- # 05 Quant
- quant=[('quant/etf-rotation.html','ETF Rotation','比较多种动量定义，用参数搜索和滚动验证研究 ETF 轮动。','Momentum definitions compared with parameter search and walk-forward validation.','Momentum · Walk-forward'),
-  ('quant/market-regimes.html','Market Regimes','从 HMM 状态分析到 GMM-HMM 滚动回测，再到状态驱动的风控。','From HMM state analysis to rolling GMM-HMM backtests and regime-aware risk.','GMM-HMM · Regimes'),
-  ('quant/etf-monitor.html','ETF Monitor','行情、均线、回撤和多因子快照，汇成监控与预警流程。','Prices, moving averages, drawdowns and factor snapshots in one monitoring flow.','Monitoring · Factors'),
-  ('quant/ml-experiments.html','Price & Direction Models','Transformer、CNN 与 CNN-LSTM 的价格和方向建模实验。','Transformer, CNN and CNN-LSTM experiments on price and direction.','PyTorch · Time series')]
- spark='<svg class="wc-quant-spark" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#A9C4DD" stroke-width="1.5" vector-effect="non-scaling-stroke" points="0,40 40,36 80,42 120,30 160,33 200,24 240,28 280,18 320,26 360,22 400,34 440,30 480,38 520,26 560,20 600,24 640,14 680,18 720,10 760,22 800,16 840,12 880,20 920,8 960,12 1000,6"/><line x1="0" y1="55" x2="1000" y2="55" stroke="rgba(233,228,216,.2)"/></svg>'
- h.append('<section class="wc-quant" id="think"><div class="wc-section-head"><div><p class="wc-kicker">05 · Think · Vesper</p><h2>'+bi('在嘈杂的市场里找规律。','Finding patterns in noisy markets.')+'</h2></div><p>'+bi('ETF 轮动、动量、市场状态识别、机器学习、回测与风险。先观察，再检验。','ETF rotation, momentum, regime detection, machine learning, backtests and risk. Observe first, then test.')+'</p><a class="wc-more" href="quant.html">'+bi('全部研究','All research')+'</a></div>'+spark+'<div class="wc-quant-grid">'+
-  ''.join('<a href="'+href+'"><span class="wc-q-num">0'+str(i+1)+'</span><h3>'+name+'</h3><p>'+bi(z,e)+'</p><code>'+code+'</code></a>' for i,(href,name,z,e,code) in enumerate(quant))+
-  '</div><p class="wc-quant-note">'+bi('研究记录，不构成投资建议。','Research notes, not investment advice.')+'</p></section>')
- # 06 Life
- notes=[('001','field-notes/001-esl-level-1.html','ESL，从 Level 1 开始','ESL, from Level 1','四六级都过了，ESL 却从最低级开始。','Passed every English exam at home, then placed into Level 1.'),
-  ('002','field-notes/002-road-test-three-tries.html','路考三次才过','Three tries at the road test','一个刹车灯，一个 Stop Sign。','One brake light, one stop sign.'),
-  ('003','field-notes/003-big-bend-mattress.html','Big Bend 的银河','Big Bend under the Milky Way','床垫漏气的夜里，抬头满天星。','A leaking air mattress and a sky full of stars.')]
- h.append('<section id="life"><div class="wc-section-head"><div><p class="wc-kicker">06 · Life &amp; beyond</p><h2>'+bi('关掉电脑，去看看世界。','Close the laptop. Go see the world.')+'</h2></div><p>'+bi('走过的路、闹过的笑话，和那些计划之外的惊喜。这几张红杉照片是我自己拍的。','Roads I walked, times I got it wrong, and surprises nobody planned. These redwood photos are my own.')+'</p><a class="wc-more" href="journal.html">'+bi('生活记录','Life journal')+'</a></div><div class="wc-life">'
-  '<figure class="wc-photo wc-photo--a"><img src="assets/podcast/redwoods/charred-canopy-800.webp" srcset="assets/podcast/redwoods/charred-canopy-800.webp 800w, assets/podcast/redwoods/charred-canopy.webp 1201w" sizes="(max-width: 600px) 100vw, 480px" width="1201" height="1800" loading="lazy" alt="Looking up at dark redwood trunks with green growth" data-alt-zh="仰望红杉：深色树干与沿干生长的绿色枝叶" data-alt-en="Looking up at dark redwood trunks with green growth"/><figcaption>REDWOODS · CA</figcaption></figure>'
-  '<figure class="wc-photo wc-photo--b"><img src="assets/podcast/redwoods/new-shoot.webp" width="1200" height="853" loading="lazy" alt="A green shoot against blackened bark" data-alt-zh="焦黑树皮上的一簇绿色新枝" data-alt-en="A green shoot against blackened bark"/><figcaption>'+bi('焦黑之后','After the fire')+'</figcaption>'+annot('烧过了，还在长','still growing','tl')+'</figure>'
-  '<figure class="wc-photo wc-photo--c"><img src="assets/podcast/redwoods/hollow-trunk-800.webp" srcset="assets/podcast/redwoods/hollow-trunk-800.webp 800w, assets/podcast/redwoods/hollow-trunk.webp 1201w" sizes="(max-width: 600px) 100vw, 480px" width="1201" height="1800" loading="lazy" alt="A hollow at the base of a large redwood trunk" data-alt-zh="红杉树干基部的空洞" data-alt-en="A hollow at the base of a large redwood trunk"/><figcaption>'+bi('空心','Hollow')+'</figcaption></figure>'
-  '<div class="wc-life-notes">'+''.join('<a href="'+href+'"><time>MY BUGS · '+n+'</time><h3>'+bi(tz,te)+'</h3><p>'+bi(pz,pe)+'</p></a>' for n,href,tz,te,pz,pe in notes)+'</div></div></section>')
+ # 04 More: the rest of the site, one row of doors (the full sections live on their own pages).
+ doors=[('journal.html','生活','Life','徒步、地图和短片','Trails, the map and short films'),
+  ('field-notes.html','Field Notes','Field Notes','踩过的坑和学到的东西','Bugs I hit and what I learned'),
+  ('quant.html','研究','Think','Vesper 量化研究','Vesper quant research'),
+  ('products.html','全部作品','All products','App、桌面工具和 AI 实验','Apps, desktop tools and AI experiments')]
+ h.append('<nav class="wc-doors" aria-label="More of the site"><p class="wc-kicker">04 · '+bi('更多','More')+'</p><ul>'+
+  ''.join('<li><a href="'+href+'"><h3>'+bi(tz,te)+'</h3><p>'+bi(pz,pe)+'</p><span aria-hidden="true">↗</span></a></li>' for href,tz,te,pz,pe in doors)+'</ul></nav>')
  h.append('</div>')
  make('index.html','home','首页','Home',''.join(h))
  build_now()
