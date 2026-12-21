@@ -44,8 +44,6 @@ function start() {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
-  controls.minDistance = 14;
-  controls.maxDistance = 52;
   controls.minPolarAngle = 0.35;
   controls.maxPolarAngle = 1.22;
   controls.rotateSpeed = 0.7;
@@ -449,7 +447,7 @@ function start() {
     const h = HALLS[key];
     const target = new THREE.Vector3(h.pos[0] * 0.55, 0.8, h.pos[1] * 0.55);
     const dir = camera.position.clone().sub(controls.target).normalize();
-    tweenCamera(target, target.clone().add(dir.multiplyScalar(small ? 34 : 30)));
+    tweenCamera(target, target.clone().add(dir.multiplyScalar(fitD * 0.74)));
     startWalk(routeTo(key), () => {
       at = key; root.classList.remove('is-walking'); say(key); showCard(key);
       if (matchMedia('(max-width: 1000px)').matches && innerWidth > 640) cards.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
@@ -468,7 +466,7 @@ function start() {
     invalidate();
   }
   function tweenCamera(target, pos) {
-    camTween = { t: 0, ms: reduce ? 1 : 900, t0: controls.target.clone(), t1: target, p0: camera.position.clone(), p1: pos || camera.position.clone().sub(controls.target).normalize().multiplyScalar(HOME.pos.distanceTo(HOME.target)).add(target) };
+    camTween = { t: 0, ms: reduce ? 1 : 900, t0: controls.target.clone(), t1: target, p0: camera.position.clone(), p1: pos || camera.position.clone().sub(controls.target).normalize().multiplyScalar(fitD).add(target) };
     invalidate();
   }
   root.querySelector('[data-reset]').addEventListener('click', () => {
@@ -481,19 +479,43 @@ function start() {
 
   /* Sizing, labels and the render loop. Renders only while something moves, and not off screen. */
   const vp = root.querySelector('[data-viewport]');
-  let fitted = false;
+  /* The island always fills the frame the same way: the camera distance is worked out from the
+     frame's shape, so the model grows and shrinks with the page (window size or browser zoom). */
+  const RV = 14.2, RH = 17.6;     // half height and half width of the island as seen from the entrance
+  let fitD = 0;
+  const fitDistance = () => {
+    const v = THREE.MathUtils.degToRad(camera.fov) / 2;
+    const hz = Math.atan(Math.tan(v) * camera.aspect);
+    return Math.max(RV / Math.sin(v), RH / Math.sin(hz));
+  };
   const resize = () => {
     const w = vp.clientWidth, h = vp.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    /* Narrow (phone) frames need the camera further back to fit the whole island. */
-    const fit = Math.max(1, 0.95 / camera.aspect);
-    const base = HOME.base || (HOME.base = HOME.pos.clone().sub(HOME.target));
-    HOME.pos.copy(HOME.target).add(base.clone().multiplyScalar(fit));
-    controls.maxDistance = 52 * fit;
-    if (!fitted) { camera.position.copy(HOME.pos); fitted = true; }
+    const d = fitDistance();
+    const dir = HOME.dir || (HOME.dir = HOME.pos.clone().sub(HOME.target).normalize());
+    HOME.pos.copy(HOME.target).addScaledVector(dir, d);
+    controls.minDistance = d * 0.4;
+    controls.maxDistance = d * 1.35;
+    // keep the current view, rescaled to the new frame
+    const off = camera.position.clone().sub(controls.target);
+    off.setLength(fitD ? off.length() * d / fitD : d);
+    camera.position.copy(controls.target).add(off);
+    if (camTween) { camTween.p1.sub(camTween.t1).multiplyScalar(fitD ? d / fitD : 1).add(camTween.t1); }
+    fitD = d;
     invalidate();
   };
+  const zoomBy = (k) => {
+    const off = camera.position.clone().sub(controls.target);
+    const len = THREE.MathUtils.clamp(off.length() * k, controls.minDistance, controls.maxDistance);
+    controls.autoRotate = false;
+    camTween = { t: 0, ms: reduce ? 1 : 300, t0: controls.target.clone(), t1: controls.target.clone(), p0: camera.position.clone(), p1: controls.target.clone().add(off.setLength(len)) };
+    invalidate();
+  };
+  root.querySelector('[data-zoom-in]').addEventListener('click', () => zoomBy(0.8));
+  root.querySelector('[data-zoom-out]').addEventListener('click', () => zoomBy(1.25));
+  /* The mouse wheel scrolls the page; zoom with the buttons, a pinch or ctrl + wheel. */
+  vp.addEventListener('wheel', (e) => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true });
   new ResizeObserver(resize).observe(vp);
   const v = new THREE.Vector3();
   const place = (el, world) => {

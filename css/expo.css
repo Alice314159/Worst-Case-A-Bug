@@ -134,7 +134,7 @@ html[data-lang="zh"] .expo-bubble { font: 500 14px/1.45 "Noto Sans SC", sans-ser
 
 /* 3D hall (js/expo3d.js). The SVG map stays as the fallback. */
 .expo-3d-on .expo-map { display: none; }
-.expo-3d { position: relative; height: clamp(440px, 72vh, 760px); margin: 0 calc(-1 * clamp(10px, 3vw, 40px)); border-radius: 18px; overflow: hidden;
+.expo-3d { position: relative; aspect-ratio: 16 / 10; margin: 0 calc(-1 * clamp(10px, 3vw, 40px)); border-radius: 18px; overflow: hidden;
   background: radial-gradient(ellipse at 50% 42%, rgba(255, 253, 248, .9), rgba(245, 240, 230, 0) 70%); }
 .expo-3d[hidden] { display: none; }
 .expo-3d-viewport { position: absolute; inset: 0; }
@@ -153,9 +153,16 @@ html[data-lang="zh"] .expo-bubble { font: 500 14px/1.45 "Noto Sans SC", sans-ser
 .expo-3d ~ .expo-cards:not(.is-left) { right: 12px; }
 @media (max-width: 1000px) { .expo-3d ~ .expo-cards, .expo-3d ~ .expo-cards.is-left { top: auto; left: auto; right: auto; } }
 @media (max-width: 640px) {
-  .expo-3d { height: 66vh; min-height: 420px; margin: 0 -14px; border-radius: 0; }
+  .expo-3d { aspect-ratio: 1 / 1.05; margin: 0 -14px; border-radius: 0; }
   .expo-3d-hint { left: 10px; right: auto; bottom: 62px; font-size: 11px; }
   .expo-3d-reset { right: 10px; bottom: 10px; }
 }
 .expo-3d-on .expo-cards:not(.has-card) { display: none; }
 .expo-3d .expo-bubble { max-width: 200px; }
+/* Size follows the page width, so the hall scales with the window and with browser zoom. */
+@media (min-width: 641px) and (max-width: 1000px) { .expo-3d { aspect-ratio: 4 / 3; } }
+.expo-3d-zoom { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; }
+.expo-3d-zoom button { width: 44px; height: 44px; border: 1.5px solid #303B34; border-radius: 50%; background: #FFFDF8; font: 600 22px/1 "Space Grotesk", sans-serif; color: #303B34; cursor: pointer; }
+.expo-3d-zoom button:hover { box-shadow: 2px 2px 0 var(--bug, #E97845); }
+.expo-3d-zoom button:focus-visible, .expo-3d-reset:focus-visible { outline: 2px solid var(--bug, #E97845); outline-offset: 2px; }
+@media (max-width: 640px) { .expo-3d-zoom { right: 10px; top: 12px; transform: none; } .expo-3d-zoom button { width: 40px; height: 40px; } }

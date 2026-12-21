@@ -281,7 +281,8 @@ def three_d():
         f'<span class="expo-pin-sub">{bi(h["sub_zh"], h["sub_en"])}</span></a>' for h in HALLS)
     return ('<div class="expo-3d" data-expo3d hidden><div class="expo-3d-viewport" data-viewport></div>' + pins3 +
             '<div class="expo-abu3d" aria-hidden="true"><span class="expo-bubble" data-bubble3d></span></div>'
-            '<p class="expo-3d-hint">' + bi('拖动旋转 · 滚轮或双指缩放 · 点展台', 'Drag to turn · scroll or pinch to zoom · tap a hall') + '</p>'
+            '<p class="expo-3d-hint">' + bi('拖动旋转 · 双指或 +/− 缩放 · 点展台', 'Drag to turn · pinch or +/− to zoom · tap a hall') + '</p>'
+            '<div class="expo-3d-zoom"><button type="button" data-zoom-in aria-label="Zoom in">+</button><button type="button" data-zoom-out aria-label="Zoom out">−</button></div>'
             '<button class="expo-3d-reset" type="button" data-reset>' + bi('回到入口', 'Back to the entrance') + '</button></div>')
 
 
@@ -328,9 +329,9 @@ def build():
     make('expo.html', 'expo', '展览馆', 'Expo', body)
     page = ROOT / 'expo.html'
     html = page.read_text()
-    css = '<link href="css/expo.css?v=20261219-p2" rel="stylesheet"/>'
+    css = '<link href="css/expo.css?v=20261221-p4" rel="stylesheet"/>'
     js = ('<script defer="" src="js/expo.js?v=20261219-p2"></script>'
-          '<script type="module" src="js/expo3d.js?v=20261219-p3"></script>')
+          '<script type="module" src="js/expo3d.js?v=20261221-p4"></script>')
     if 'css/expo.css' not in html:
         html = html.replace('</head>', css + js + '</head>', 1)
     page.write_text(html)
