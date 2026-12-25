@@ -29,7 +29,7 @@ function start() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 90);
-  const entrance = new THREE.Vector3(0, 1.65, 20);
+  const entrance = new THREE.Vector3(0, 1.65, 32);
   camera.position.copy(entrance);
   let yaw = 0, pitch = 0;
   camera.rotation.order = 'YXZ';
@@ -96,24 +96,28 @@ function start() {
     }
   }, [2, 2]);
   floorMap.anisotropy = Math.min(8, maxAniso);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 52), material(0xffffff, { map: floorMap, roughness: .66 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -2); floor.receiveShadow = true; scene.add(floor);
-  const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(12, 52), material(0xf5f1e8, { roughness: 1 }));
-  ceiling.rotation.x = Math.PI / 2; ceiling.position.set(0, 5.1, -2); scene.add(ceiling);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 80), material(0xffffff, { map: floorMap, roughness: .66 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -4); floor.receiveShadow = true; scene.add(floor);
+  const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(12, 80), material(0xf5f1e8, { roughness: 1 }));
+  ceiling.rotation.x = Math.PI / 2; ceiling.position.set(0, 5.1, -4); scene.add(ceiling);
   const plaster = material(0xffffff, { map: plasterMap, roughness: .94 });
-  addBox(.28, 5.1, 52, plaster, [-6, 2.55, -2]);
-  addBox(.28, 5.1, 52, plaster, [6, 2.55, -2]);
-  addBox(.34, .28, 52, material(0xd2c3ac, { roughness: .78 }), [-5.78, .18, -2]);
-  addBox(.34, .28, 52, material(0xd2c3ac, { roughness: .78 }), [5.78, .18, -2]);
-  addBox(.3, 5.1, 12, plaster, [0, 2.55, -28]);
+  addBox(.28, 5.1, 80, plaster, [-6, 2.55, -4]);
+  addBox(.28, 5.1, 80, plaster, [6, 2.55, -4]);
+  addBox(.34, .28, 80, material(0xd2c3ac, { roughness: .78 }), [-5.78, .18, -4]);
+  addBox(.34, .28, 80, material(0xd2c3ac, { roughness: .78 }), [5.78, .18, -4]);
+  addBox(.3, 5.1, 12, plaster, [0, 2.55, -44]);
 
-  // Five wall works, spaced along one visitor route. Each artwork has a frame and a printed wall label.
+  // Nine wall works, spaced along one visitor route. Each artwork has a frame and a printed wall label.
   const works = [
-    { key: 'think', side: -1, z: 13, title: 'THE OBSERVATORY', image: 'assets/quant/research-desk.webp', tint: 0x2f6a8a, width: 2.65, height: 1.75 },
-    { key: 'build', side: 1, z: 5, title: 'READSHOT', image: 'assets/icons/icon-readshot.webp', tint: 0x4b5fa6, width: 1.95, height: 1.95 },
-    { key: 'life', side: -1, z: -3, title: 'OUT ON THE TRAIL', image: 'assets/journal/yosemite.webp', tint: 0x6e8b62, width: 2.65, height: 1.75 },
-    { key: 'create', side: 1, z: -11, title: 'STARTING OVER', image: 'assets/books/restart-cover.webp', tint: 0xe97845, width: 1.85, height: 2.3 },
-    { key: 'about', side: -1, z: -19, title: 'THE MAKER', image: 'assets/brand/abu/abu-portrait.webp', tint: 0xa98256, width: 1.85, height: 2.15 },
+    { key: 'think', side: -1, z: 26, title: 'THE OBSERVATORY', image: 'assets/quant/research-desk.webp', tint: 0x2f6a8a, width: 2.65, height: 1.75 },
+    { key: 'build', side: 1, z: 18, title: 'READSHOT', image: 'assets/icons/icon-readshot.webp', tint: 0x4b5fa6, width: 1.95, height: 1.95 },
+    { key: 'life', side: -1, z: 10, title: 'OUT ON THE TRAIL', image: 'assets/journal/yosemite.webp', tint: 0x6e8b62, width: 2.65, height: 1.75 },
+    { key: 'create', side: 1, z: 2, title: 'STARTING OVER', image: 'assets/books/restart-cover.webp', tint: 0xe97845, width: 1.85, height: 2.3 },
+    { key: 'about', side: -1, z: -6, title: 'THE MAKER', image: 'assets/brand/abu/abu-portrait.webp', tint: 0xa98256, width: 1.85, height: 2.15 },
+    { key: 'ai', side: 1, z: -14, title: 'AI PLAYGROUND', image: 'assets/icons/icon-attentionstudio.svg', tint: 0x6d5ba8, width: 2.0, height: 2.0 },
+    { key: 'field', side: -1, z: -22, title: 'FIELD NOTES', image: 'assets/brand/abu/scene-debugging.webp', tint: 0xa98256, width: 2.15, height: 1.8 },
+    { key: 'watercolor', side: 1, z: -30, title: 'YOSEMITE WATERCOLOR', image: 'assets/brand/abu/abu-yosemite-banner-900.webp', tint: 0x6e8b62, width: 2.65, height: 1.75 },
+    { key: 'writing', side: -1, z: -38, title: 'THE WRITING ROOM', image: 'assets/poems/poem-rings-of-time.webp', tint: 0xe97845, width: 1.85, height: 2.25 },
   ];
   const artMeshes = [];
   const labelPositions = new Map();
@@ -147,9 +151,9 @@ function start() {
     labelPositions.set(work.key, new THREE.Vector3(work.side * 5.2, 1.02, work.z));
   }
   // Slim ceiling tracks and a pair of benches make the route read as a public gallery.
-  addBox(.12, .12, 48, material(0x4b443b, { roughness: .55 }), [-4.65, 4.84, -2]);
-  addBox(.12, .12, 48, material(0x4b443b, { roughness: .55 }), [4.65, 4.84, -2]);
-  for (const z of [9, -7]) {
+  addBox(.12, .12, 76, material(0x4b443b, { roughness: .55 }), [-4.65, 4.84, -4]);
+  addBox(.12, .12, 76, material(0x4b443b, { roughness: .55 }), [4.65, 4.84, -4]);
+  for (const z of [22, 2, -18, -34]) {
     addBox(2.5, .14, .62, material(0x76563a, { roughness: .62 }), [0, .62, z]);
     for (const x of [-1, 1]) addBox(.12, .58, .5, material(0x433a30), [x, .31, z]);
   }
@@ -160,7 +164,7 @@ function start() {
     ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
   });
   const exit = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.5), new THREE.MeshBasicMaterial({ map: exitGlow }));
-  exit.position.set(0, 2.1, -27.83); scene.add(exit);
+  exit.position.set(0, 2.1, -43.83); scene.add(exit);
 
   let active = null;
   let savedView = null;
